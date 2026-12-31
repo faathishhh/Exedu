@@ -1,25 +1,104 @@
 
 @import "tailwindcss";
 
+/* =========================================
+   EXEDU — BRAND DESIGN SYSTEM
+   Violet • Purple • Magenta
+========================================= */
+
 :root {
-  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-    sans-serif;
-  color: #17182b;
-  background: #f7f8fc;
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+
+  /* Brand colours */
+  --brand-violet: #7541ff;
+  --brand-purple: #9630ff;
+  --brand-magenta: #c11aff;
+
+  --brand-gradient: linear-gradient(
+    110deg,
+    #7541ff 0%,
+    #9630ff 52%,
+    #c11aff 100%
+  );
+
+  --brand-gradient-soft: linear-gradient(
+    135deg,
+    #f0e9ff 0%,
+    #f9eaff 100%
+  );
+
+  /* Backgrounds */
+  --background: #f8f6fc;
+  --surface: #ffffff;
+  --surface-soft: #f5f1fc;
+  --surface-lavender: #eee7ff;
+  --surface-pink: #fceafb;
+
+  /* Text */
+  --foreground: #21152f;
+  --text-primary: #292039;
+  --text-secondary: #777087;
+  --text-muted: #a29bad;
+
+  /* Borders */
+  --border: #eae4f2;
+  --border-strong: #dcd0ef;
+
+  /* Status */
+  --success: #159b72;
+  --warning: #d58b25;
+  --danger: #df526b;
+  --info: #6379ed;
+
+  /* Sidebar */
+  --sidebar-background: #21152f;
+  --sidebar-surface: #2b1b3d;
+  --sidebar-text: #e8dff4;
+  --sidebar-muted: #a99bb9;
+
+  /* Shadows */
+  --shadow-soft: 0 4px 18px rgba(42, 22, 69, 0.045);
+  --shadow-card: 0 10px 35px rgba(54, 28, 88, 0.065);
+  --shadow-hover: 0 18px 45px rgba(94, 49, 160, 0.13);
+  --shadow-brand: 0 8px 24px rgba(117, 65, 255, 0.24);
+
+  /* Radius */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+
+  color: var(--foreground);
+  background: var(--background);
+
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* =========================================
+   GLOBAL RESET
+========================================= */
+
 * {
   box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+
+  color: var(--foreground);
+  background: var(--background);
+
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
 }
 
 button,
@@ -36,4 +115,370 @@ button {
 a {
   color: inherit;
   text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+}
+
+::selection {
+  color: #ffffff;
+  background: #9630ff;
+}
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #d5c5ee transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #d5c5ee;
+  border-radius: 20px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: #a98be0;
+}
+
+/* =========================================
+   BRAND GRADIENT UTILITIES
+========================================= */
+
+.exedu-gradient {
+  background: var(--brand-gradient);
+}
+
+.exedu-gradient-text {
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.exedu-gradient-soft {
+  background: var(--brand-gradient-soft);
+}
+
+.exedu-glow {
+  box-shadow: var(--shadow-brand);
+}
+
+/* =========================================
+   BUTTON SYSTEM
+========================================= */
+
+.exedu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  min-height: 44px;
+  padding: 11px 21px;
+
+  border: 1px solid transparent;
+  border-radius: 13px;
+
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease,
+    border-color 0.25s ease;
+
+  cursor: pointer;
+}
+
+.exedu-btn:hover {
+  transform: translateY(-2px);
+}
+
+.exedu-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.exedu-btn-primary {
+  color: #ffffff;
+  background: var(--brand-gradient);
+  box-shadow: 0 5px 16px rgba(117, 65, 255, 0.2);
+}
+
+.exedu-btn-primary:hover {
+  box-shadow: var(--shadow-brand);
+}
+
+.exedu-btn-secondary {
+  color: var(--brand-violet);
+  background: #f0eaff;
+  border-color: #e5d8ff;
+}
+
+.exedu-btn-secondary:hover {
+  background: #e8ddff;
+}
+
+.exedu-btn-outline {
+  color: var(--brand-violet);
+  background: transparent;
+  border-color: var(--border-strong);
+}
+
+.exedu-btn-outline:hover {
+  background: #f5f0ff;
+  border-color: var(--brand-violet);
+}
+
+.exedu-btn-dark {
+  color: #ffffff;
+  background: #21152f;
+}
+
+.exedu-btn-dark:hover {
+  background: #38204e;
+}
+
+.exedu-btn-pill {
+  border-radius: var(--radius-pill);
+}
+
+.exedu-btn-soft-pink {
+  color: #b326a9;
+  background: #fceafb;
+  border-radius: var(--radius-pill);
+}
+
+/* =========================================
+   CARD SYSTEM
+========================================= */
+
+.exedu-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+
+  transition:
+    transform 0.28s ease,
+    box-shadow 0.28s ease,
+    border-color 0.28s ease;
+}
+
+.exedu-card-hover:hover {
+  transform: translateY(-4px);
+  border-color: #d8c5ff;
+  box-shadow: var(--shadow-hover);
+}
+
+.exedu-card-lavender {
+  background: var(--surface-soft);
+  border: 1px solid #e9dfff;
+  border-radius: var(--radius-lg);
+}
+
+.exedu-card-pink {
+  background: linear-gradient(135deg, #fff7ff, #fceafb);
+  border: 1px solid #f5dcf2;
+  border-radius: var(--radius-lg);
+}
+
+.exedu-card-dark {
+  color: #ffffff;
+  background: linear-gradient(145deg, #21152f, #39204f);
+  border: 1px solid #49325f;
+  border-radius: var(--radius-xl);
+}
+
+/* =========================================
+   EDITORIAL / BENTO COMPONENTS
+========================================= */
+
+.exedu-bento {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.exedu-section-label {
+  color: var(--brand-violet);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.exedu-display-title {
+  color: var(--text-primary);
+  font-size: clamp(27px, 3vw, 42px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.055em;
+}
+
+.exedu-muted {
+  color: var(--text-secondary);
+}
+
+.exedu-divider {
+  height: 1px;
+  width: 100%;
+  background: var(--border);
+}
+
+/* =========================================
+   FORM ELEMENTS
+========================================= */
+
+input,
+textarea,
+select {
+  color: var(--text-primary);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #aaa3b7;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+}
+
+.exedu-input {
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 15px;
+
+  color: var(--text-primary);
+  background: #ffffff;
+
+  border: 1px solid var(--border);
+  border-radius: 12px;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.exedu-input:focus {
+  border-color: var(--brand-violet);
+  box-shadow: 0 0 0 4px rgba(117, 65, 255, 0.09);
+}
+
+/* =========================================
+   BADGES / STATUS
+========================================= */
+
+.exedu-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  padding: 6px 11px;
+  border-radius: var(--radius-pill);
+
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+}
+
+.exedu-badge-purple {
+  color: #7541ff;
+  background: #eee7ff;
+}
+
+.exedu-badge-pink {
+  color: #b326a9;
+  background: #fceafb;
+}
+
+.exedu-badge-success {
+  color: #12805e;
+  background: #e5f7ef;
+}
+
+.exedu-badge-warning {
+  color: #a86b15;
+  background: #fff3dc;
+}
+
+/* =========================================
+   INTERACTIONS
+========================================= */
+
+.exedu-transition {
+  transition: all 0.25s ease;
+}
+
+.exedu-hover-lift:hover {
+  transform: translateY(-3px);
+}
+
+.exedu-hover-glow:hover {
+  box-shadow: 0 10px 30px rgba(117, 65, 255, 0.15);
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid rgba(117, 65, 255, 0.45);
+  outline-offset: 3px;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+  .exedu-bento {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .exedu-display-title {
+    font-size: 29px;
+  }
+
+  .exedu-btn {
+    min-height: 42px;
+    padding: 10px 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .exedu-bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

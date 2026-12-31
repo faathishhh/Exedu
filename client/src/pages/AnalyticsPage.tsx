@@ -1,4 +1,4 @@
-
+import ExeduHero from "./ExeduHero";
 import type { ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -113,10 +113,11 @@ export default function AnalyticsPage() {
       <main className="min-h-screen min-w-0 md:ml-[260px]">
         <Header />
 
-        <div className="mx-auto max-w-[1600px] space-y-8 p-4 sm:p-6 lg:p-10">
+        <div className="ex-page mx-auto max-w-[1600px] space-y-8 p-4 sm:p-6 lg:p-10">
 
           {/* Editorial Hero */}
           <section className="relative isolate overflow-hidden rounded-[28px] bg-[#211B55] p-6 text-white sm:p-9 lg:p-10">
+             <ExeduHero />
             <div className="pointer-events-none absolute -right-16 -top-24 -z-10 h-80 w-80 rounded-full border-[45px] border-white/[0.055]" />
             <div className="pointer-events-none absolute bottom-0 right-36 -z-10 h-56 w-56 rounded-full bg-[#8B7CF6]/20 blur-3xl" />
             <div className="pointer-events-none absolute right-8 top-4 -z-10 hidden text-[180px] font-black leading-none text-white/[0.035] lg:block">

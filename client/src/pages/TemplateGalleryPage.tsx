@@ -1,4 +1,4 @@
-
+import ExeduTheme from "./ExeduTheme";
 import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -162,6 +162,7 @@ export default function TemplateGalleryPage() {
 
           {/* Editorial hero */}
           <section className="relative overflow-hidden rounded-[28px] border border-[#EAE7DF] bg-[#FBFAF7]">
+            <ExeduTheme />
             <div className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full border-[34px] border-[#EDEAFF]/80" />
 
             <div className="pointer-events-none absolute -bottom-24 right-40 h-52 w-52 rounded-full bg-[#F0EDFF] blur-2xl" />

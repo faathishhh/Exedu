@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useParams } from "react-router-dom";
+import StudioTheme from "./StudioTheme";
 import {
   LoaderCircle,
   FileX,
@@ -79,6 +80,7 @@ export default function PublicCVPage() {
   if (isError || !cv) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center bg-[#F7F8FC] px-5 text-center">
+        <StudioTheme />
         <div className="flex h-20 w-20 items-center justify-center rounded-3xl bg-white text-gray-400 shadow-lg shadow-gray-100">
           <FileX size={36} />
         </div>
@@ -108,22 +110,22 @@ export default function PublicCVPage() {
   // Convert public profile data into UserProfile structure.
   const previewProfile: UserProfile | null = profileData
     ? {
-        id: cv.id,
-        email: profileData.email || "",
-        full_name: displayName,
-        profile_photo: profileData.profile_photo || null,
-        phone: profileData.phone || "",
-        location: profileData.location || "",
-        professional_title:
-          profileData.professional_title ||
-          cv.professional_title ||
-          "",
-        bio: profileData.bio || "",
-        linkedin_url: profileData.linkedin_url || "",
-        portfolio_url: profileData.portfolio_url || "",
-        created_at: "",
-        updated_at: "",
-      }
+      id: cv.id,
+      email: profileData.email || "",
+      full_name: displayName,
+      profile_photo: profileData.profile_photo || null,
+      phone: profileData.phone || "",
+      location: profileData.location || "",
+      professional_title:
+        profileData.professional_title ||
+        cv.professional_title ||
+        "",
+      bio: profileData.bio || "",
+      linkedin_url: profileData.linkedin_url || "",
+      portfolio_url: profileData.portfolio_url || "",
+      created_at: "",
+      updated_at: "",
+    }
     : null;
 
   // Convert public user data into User structure.
@@ -138,34 +140,34 @@ export default function PublicCVPage() {
   const previewTemplate: CVTemplate | null =
     cv.template_details
       ? {
-          id: cv.template_details.id,
-          name: cv.template_details.name,
-          slug: "",
-          description: cv.template_details.description || "",
-          category:
+        id: cv.template_details.id,
+        name: cv.template_details.name,
+        slug: "",
+        description: cv.template_details.description || "",
+        category:
+          cv.template_details.design_config?.layout || "modern",
+        preview_image: null,
+        design_config: {
+          layout:
             cv.template_details.design_config?.layout || "modern",
-          preview_image: null,
-          design_config: {
-            layout:
-              cv.template_details.design_config?.layout || "modern",
-            colors: {
-              primary:
-                cv.template_details.design_config?.colors?.primary ||
-                "#6255E7",
-              secondary:
-                cv.template_details.design_config?.colors?.secondary ||
-                "#A78BFA",
-            },
-            font:
-              cv.template_details.design_config?.font || "Inter",
-            columns:
-              cv.template_details.design_config?.columns || 2,
-            sidebar:
-              cv.template_details.design_config?.sidebar ?? true,
+          colors: {
+            primary:
+              cv.template_details.design_config?.colors?.primary ||
+              "#6255E7",
+            secondary:
+              cv.template_details.design_config?.colors?.secondary ||
+              "#A78BFA",
           },
-          is_premium: false,
-          is_active: true,
-        }
+          font:
+            cv.template_details.design_config?.font || "Inter",
+          columns:
+            cv.template_details.design_config?.columns || 2,
+          sidebar:
+            cv.template_details.design_config?.sidebar ?? true,
+        },
+        is_premium: false,
+        is_active: true,
+      }
       : null;
 
   // Convert public CV data into CV structure.

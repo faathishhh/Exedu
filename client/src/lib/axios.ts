@@ -6,17 +6,21 @@ const api = axios.create({
   headers: {
     "Content-Type": "application/json",
   },
+  timeout: 30000,
 });
 
 // Attach the access token to authenticated requests.
-api.interceptors.request.use((config) => {
-  const accessToken = localStorage.getItem("access");
+api.interceptors.request.use(
+  (config) => {
+    const accessToken = localStorage.getItem("access");
 
-  if (accessToken) {
-    config.headers.Authorization = `Bearer ${accessToken}`;
-  }
+    if (accessToken) {
+      config.headers.Authorization = `Bearer ${accessToken}`;
+    }
 
-  return config;
-});
+    return config;
+  },
+  (error) => Promise.reject(error),
+);
 
 export default api;

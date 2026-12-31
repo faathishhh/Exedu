@@ -1,4 +1,4 @@
-
+import ExeduTheme from "./ExeduTheme";
 import {
   useEffect,
   useState,
@@ -317,6 +317,7 @@ export default function ProfilePage() {
 
           {/* Profile Overview */}
           <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#29264B] via-[#39316E] to-[#6255E7] p-6 shadow-lg shadow-violet-200/40 sm:p-8">
+          <ExeduTheme />
             <div className="pointer-events-none absolute -right-20 -top-28 h-72 w-72 rounded-full bg-white/10 blur-3xl" />
             <div className="pointer-events-none absolute -bottom-28 left-1/3 h-64 w-64 rounded-full bg-violet-300/10 blur-3xl" />
 

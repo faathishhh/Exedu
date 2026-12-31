@@ -1,21 +1,6 @@
-
+import ExeduHero from "./ExeduHero";
 import type { ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
-import {
-  Activity,
-  ArrowRight,
-  ArrowUpRight,
-  Check,
-  Clock3,
-  Eye,
-  FileText,
-  Globe2,
-  Pencil,
-  Plus,
-  RefreshCw,
-  TrendingUp,
-  UserRound,
-} from "lucide-react";
 
 import Sidebar from "../components/layout/Sidebar";
 import Header from "../components/layout/Header";
@@ -28,16 +13,12 @@ import {
 } from "../utils/formatters";
 import { useAuth } from "../features/auth/context/AuthContext";
 
-const activityIcons: Record<string, ReactNode> = {
-  cv_created: <Plus size={18} strokeWidth={1.7} />,
-  cv_updated: <Pencil size={17} strokeWidth={1.7} />,
-  cv_published: <Check size={18} strokeWidth={1.8} />,
-  cv_downloaded: <ArrowDownIcon />,
+const activityMarks: Record<string, string> = {
+  cv_created: "+",
+  cv_updated: "↗",
+  cv_published: "✓",
+  cv_downloaded: "↓",
 };
-
-function ArrowDownIcon() {
-  return <span className="text-base font-semibold">↓</span>;
-}
 
 function SectionLabel({
   number,
@@ -48,18 +29,18 @@ function SectionLabel({
 }) {
   return (
     <div className="flex items-center gap-3">
-      <span className="text-[10px] font-bold tracking-[0.16em] text-[#A5A2B8]">
+      <span className="text-[10px] font-black tracking-[0.2em] text-[#9630FF]">
         {number}
       </span>
-      <span className="h-px w-6 bg-[#C9C2FA]" />
-      <span className="text-[10px] font-bold tracking-[0.16em] text-[#858397]">
+      <span className="h-px w-8 bg-gradient-to-r from-[#7541FF] to-[#C11AFF]" />
+      <span className="text-[9px] font-bold tracking-[0.2em] text-[#9891A3]">
         {children}
       </span>
     </div>
   );
 }
 
-function OutlineIcon({
+function EditorialMark({
   children,
   className = "",
 }: {
@@ -67,19 +48,20 @@ function OutlineIcon({
   className?: string;
 }) {
   return (
-    <div
-      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#E7E5EF] bg-transparent text-[#6255E7] ${className}`}
+    <span
+      aria-hidden="true"
+      className={`inline-flex shrink-0 items-center justify-center font-black ${className}`}
     >
       {children}
-    </div>
+    </span>
   );
 }
 
 function ActivityMarker({ type }: { type: string }) {
   return (
-    <OutlineIcon className="h-10 w-10">
-      {activityIcons[type] ?? <Activity size={18} strokeWidth={1.7} />}
-    </OutlineIcon>
+    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#EDE5FC] bg-gradient-to-br from-[#F5EEFF] to-[#FCEEFF] text-lg font-black text-[#7541FF]">
+      {activityMarks[type] ?? "•"}
+    </div>
   );
 }
 
@@ -93,15 +75,13 @@ export default function DashboardPage() {
   const statistics = data?.cv_statistics;
   const activities = data?.recent_activities ?? [];
   const cvs = data?.cv_analytics ?? [];
-
   const completion = data?.profile_completion;
+  const dailyViews = data?.daily_views ?? [];
 
   const completionPercentage = Math.min(
     Math.max(completion?.percentage ?? 0, 0),
     100
   );
-
-  const dailyViews = data?.daily_views ?? [];
 
   const maxViews = Math.max(
     ...dailyViews.map((day) => day.views),
@@ -109,102 +89,113 @@ export default function DashboardPage() {
   );
 
   return (
-    <div className="min-h-screen bg-[#F7F8FC]">
+    <div className="min-h-screen overflow-x-hidden bg-[#F8F6FC]">
       <Sidebar />
 
-      <main className="min-h-screen md:ml-[260px]">
+      <main className="min-h-screen min-w-0 md:ml-[268px]">
         <Header />
 
-        <div className="mx-auto max-w-[1600px] space-y-7 p-4 sm:p-6 lg:p-9">
+        <div className="ex-page mx-auto max-w-[1600px] space-y-8 p-4 sm:p-6 lg:p-10">
 
-          {/* Editorial Welcome */}
-          <section className="relative isolate overflow-hidden rounded-[28px] bg-[#211B55] p-6 text-white sm:p-9 lg:p-10">
-            <div className="pointer-events-none absolute -right-16 -top-24 -z-10 h-80 w-80 rounded-full border-[45px] border-white/[0.055]" />
-            <div className="pointer-events-none absolute -bottom-32 right-32 -z-10 h-72 w-72 rounded-full bg-[#8B7CF6]/20 blur-3xl" />
-            <div className="pointer-events-none absolute right-8 top-8 -z-10 hidden text-[180px] font-black leading-none text-white/[0.035] lg:block">
-              E
-            </div>
+          {/* Welcome Hero */}
+          <section className="relative isolate overflow-hidden rounded-[30px] bg-[#21152F] shadow-2xl shadow-[#7541FF]/10">
+            <ExeduHero />
+            <div className="pointer-events-none absolute -right-20 -top-32 h-[390px] w-[390px] rounded-full bg-[#9630FF]/25 blur-[90px]" />
+            <div className="pointer-events-none absolute -bottom-40 left-1/3 h-[350px] w-[350px] rounded-full bg-[#C11AFF]/20 blur-[100px]" />
+            <div className="pointer-events-none absolute right-16 top-8 h-64 w-64 rounded-full border border-white/[0.07]" />
+            <div className="pointer-events-none absolute right-28 top-20 h-40 w-40 rounded-full border border-white/[0.07]" />
 
-            <div className="relative flex flex-col justify-between gap-8 lg:flex-row lg:items-center">
+            <div className="relative z-10 grid gap-10 p-7 sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center lg:p-12">
               <div className="max-w-2xl">
-                <div className="mb-6 flex flex-wrap items-center gap-3">
-                  <span className="rounded-md border border-white/20 bg-white/10 px-3 py-1.5 text-[10px] font-bold tracking-[0.18em] text-violet-100">
+                <div className="mb-7 flex flex-wrap items-center gap-3">
+                  <span className="rounded-full border border-white/15 bg-white/[0.08] px-4 py-2 text-[9px] font-black tracking-[0.18em] text-[#D8BCFF]">
                     YOUR PERSONAL WORKSPACE
                   </span>
-                  <span className="text-[10px] tracking-[0.12em] text-violet-200/60">
+
+                  <span className="text-[10px] font-semibold tracking-[0.14em] text-white/40">
                     EXEDU / 01
                   </span>
                 </div>
 
-                <p className="text-sm font-medium text-violet-200/80">
+                <p className="text-xs font-medium text-white/55">
                   Your professional journey continues here.
                 </p>
 
-                <h2 className="mt-2 text-3xl font-bold leading-tight tracking-[-0.045em] sm:text-4xl lg:text-5xl">
+                <h2 className="mt-4 text-4xl font-black leading-[1.08] tracking-[-0.06em] text-white sm:text-5xl lg:text-6xl">
                   Welcome back,
                   <br />
-                  <span className="text-[#C5BAFF]">
+                  <span className="bg-gradient-to-r from-[#BFA3FF] via-[#D59BFF] to-[#FFB6E9] bg-clip-text text-transparent">
                     {user?.full_name?.split(" ")[0] || "there"}.
                   </span>
                 </h2>
 
-                <p className="mt-5 max-w-lg text-sm leading-7 text-violet-100/75 sm:text-base">
+                <p className="mt-6 max-w-lg text-sm leading-7 text-white/55 sm:text-base">
                   Your next opportunity starts with a great CV.
                   Keep building, improving, and showcasing your
                   professional story.
                 </p>
 
-                <div className="mt-8 flex flex-wrap items-center gap-3">
+                <div className="mt-8 flex flex-wrap gap-3">
                   <button
                     type="button"
                     onClick={() => navigate("/templates")}
-                    className="group inline-flex items-center gap-4 rounded-xl bg-white px-5 py-3.5 text-sm font-bold text-[#5144D5] shadow-lg transition duration-200 hover:-translate-y-0.5 hover:bg-violet-50"
+                    className="group inline-flex items-center gap-5 rounded-xl bg-gradient-to-r from-[#7541FF] to-[#C11AFF] px-6 py-4 text-sm font-bold text-white shadow-xl shadow-[#9630FF]/25 transition duration-300 hover:-translate-y-1 hover:shadow-[#9630FF]/40"
                   >
                     Create New CV
-                    <Plus
-                      size={18}
-                      className="transition-transform group-hover:rotate-90"
-                    />
+                    <span className="text-xl font-light transition-transform group-hover:translate-x-1">
+                      →
+                    </span>
                   </button>
 
                   <button
                     type="button"
                     onClick={() => navigate("/cvs")}
-                    className="inline-flex items-center gap-3 rounded-xl border border-white/20 bg-transparent px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10"
+                    className="inline-flex items-center gap-4 rounded-xl border border-white/20 bg-white/[0.07] px-6 py-4 text-sm font-bold text-white transition hover:border-white/40 hover:bg-white/[0.13]"
                   >
-                    Explore My CVs
-                    <ArrowUpRight size={16} />
+                    Explore My CVs <span>↗</span>
                   </button>
                 </div>
               </div>
 
-              <div className="hidden shrink-0 items-center justify-center lg:flex">
-                <div className="relative flex h-48 w-48 items-center justify-center rounded-full border border-white/15 bg-transparent">
-                  <div className="flex h-36 w-36 flex-col items-center justify-center rounded-full border border-white/20 bg-transparent">
-                    <span className="text-5xl font-black tracking-[-0.08em] text-white">
-                      EX
-                    </span>
-                    <span className="mt-2 text-[9px] font-bold tracking-[0.2em] text-violet-200">
-                      BUILD YOUR FUTURE
-                    </span>
-                  </div>
-                  <span className="absolute -right-1 top-7 flex h-11 w-11 items-center justify-center rounded-xl border border-white/30 bg-[#211B55] text-white shadow-lg">
-                    <Plus size={20} />
+              <div className="relative hidden h-64 w-64 items-center justify-center lg:flex">
+                <div className="absolute inset-0 animate-[spin_35s_linear_infinite] rounded-full border border-dashed border-white/20" />
+                <div className="absolute inset-7 rounded-full border border-white/10" />
+                <div className="absolute inset-14 rounded-full bg-gradient-to-br from-[#7541FF]/30 to-[#C11AFF]/20 blur-xl" />
+
+                <div className="relative flex h-36 w-36 flex-col items-center justify-center rounded-[32px] border border-white/20 bg-white/[0.09] shadow-2xl backdrop-blur-xl">
+                  <span className="bg-gradient-to-r from-[#C5A7FF] to-[#FFB6E9] bg-clip-text text-6xl font-black tracking-[-0.1em] text-transparent">
+                    EX.
                   </span>
-                  <span className="absolute -bottom-1 left-1 flex h-11 w-11 items-center justify-center rounded-xl border border-white/20 bg-[#211B55] text-sm font-bold text-white shadow-lg">
-                    01
+                  <span className="mt-2 text-[8px] font-black tracking-[0.22em] text-white/55">
+                    BUILD YOUR FUTURE
                   </span>
                 </div>
+
+                <span className="absolute right-0 top-10 flex h-12 w-12 items-center justify-center rounded-2xl border border-white/15 bg-white/10 text-xl text-[#D9B9FF] backdrop-blur-xl">
+                  +
+                </span>
+
+                <span className="absolute bottom-7 left-0 flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-[#7541FF] to-[#C11AFF] text-xs font-black text-white shadow-lg">
+                  01
+                </span>
               </div>
+            </div>
+
+            <div className="relative z-10 grid h-1 grid-cols-5">
+              <div className="bg-[#7541FF]" />
+              <div className="bg-[#9630FF]" />
+              <div className="bg-[#B34AFF]" />
+              <div className="bg-[#D56DFF]" />
+              <div className="bg-[#C11AFF]" />
             </div>
           </section>
 
           {/* Loading */}
           {isLoading && (
-            <div className="flex min-h-[280px] items-center justify-center rounded-3xl border border-[#ECECF3] bg-white">
+            <div className="flex min-h-[280px] items-center justify-center rounded-3xl border border-[#EDE5F7] bg-white">
               <div className="text-center">
-                <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-violet-100 border-t-[#6255E7]" />
-                <p className="mt-4 text-sm font-medium text-gray-500">
+                <div className="mx-auto h-10 w-10 animate-spin rounded-full border-2 border-[#EDE5FF] border-t-[#7541FF]" />
+                <p className="mt-4 text-sm font-semibold text-[#81798D]">
                   Loading your dashboard...
                 </p>
               </div>
@@ -214,25 +205,24 @@ export default function DashboardPage() {
           {/* Error */}
           {isError && (
             <div className="rounded-3xl border border-red-100 bg-white p-8 text-center">
-              <OutlineIcon className="mx-auto h-14 w-14 text-red-500">
-                <Activity size={22} strokeWidth={1.7} />
-              </OutlineIcon>
+              <EditorialMark className="mx-auto h-14 w-14 rounded-2xl border border-red-100 bg-red-50 text-2xl text-red-500">
+                !
+              </EditorialMark>
 
-              <h3 className="mt-4 font-bold text-gray-800">
+              <h3 className="mt-4 font-black text-[#21152F]">
                 Unable to load dashboard data
               </h3>
 
-              <p className="mt-2 text-sm text-gray-500">
+              <p className="mt-2 text-sm text-[#9891A3]">
                 Please check your connection and try again.
               </p>
 
               <button
                 type="button"
                 onClick={() => refetch()}
-                className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#6255E7] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#5144D5]"
+                className="mt-5 rounded-xl bg-[#21152F] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#7541FF]"
               >
-                <RefreshCw size={15} />
-                Try Again
+                ↻ Try Again
               </button>
             </div>
           )}
@@ -240,14 +230,16 @@ export default function DashboardPage() {
           {/* Dashboard Content */}
           {!isLoading && !isError && data && (
             <>
-              {/* Overview Heading */}
+              {/* Overview */}
               <section className="flex flex-wrap items-end justify-between gap-4">
                 <div>
                   <SectionLabel number="01">YOUR WORKSPACE</SectionLabel>
-                  <h3 className="mt-3 text-2xl font-bold tracking-[-0.04em] text-[#17182B]">
-                    Overview
+
+                  <h3 className="mt-3 text-3xl font-black tracking-[-0.055em] text-[#21152F]">
+                    Overview<span className="text-[#9630FF]">.</span>
                   </h3>
-                  <p className="mt-1 text-sm text-gray-400">
+
+                  <p className="mt-2 text-sm text-[#9891A3]">
                     Track your CV progress and performance.
                   </p>
                 </div>
@@ -256,65 +248,56 @@ export default function DashboardPage() {
                   type="button"
                   onClick={() => refetch()}
                   disabled={isFetching}
-                  className="inline-flex items-center gap-2 rounded-xl border border-[#E6E5EF] bg-white px-4 py-2.5 text-xs font-semibold text-gray-500 transition hover:border-violet-200 hover:text-[#6255E7] disabled:opacity-50"
+                  className="inline-flex items-center gap-3 rounded-xl border border-[#EDE5F7] bg-white px-4 py-3 text-xs font-bold text-[#81798D] shadow-sm transition hover:border-[#CDB6FF] hover:text-[#7541FF] disabled:opacity-50"
                 >
-                  <RefreshCw
-                    size={14}
-                    className={isFetching ? "animate-spin" : ""}
-                  />
+                  <span className={isFetching ? "animate-spin" : ""}>↻</span>
                   Refresh
                 </button>
               </section>
 
-              {/* Bento Statistics */}
+              {/* Statistics */}
               <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                 <StatCard
                   title="Total CVs"
                   value={formatNumber(statistics?.total_cvs ?? 0)}
                   description={`${statistics?.draft_cvs ?? 0} drafts in progress`}
-                  icon={<FileText size={21} strokeWidth={1.6} />}
-                  iconBackground="bg-transparent border border-[#E7E5EF]"
-                  iconColor="text-[#6255E7]"
+                  icon={<span className="text-xl font-black">CV</span>}
+                  iconBackground="bg-transparent border border-[#EDE5F7]"
+                  iconColor="text-[#7541FF]"
                 />
 
                 <StatCard
                   title="Published CVs"
                   value={formatNumber(statistics?.published_cvs ?? 0)}
                   description={`${statistics?.private_published_cvs ?? 0} private published CVs`}
-                  icon={<Globe2 size={21} strokeWidth={1.6} />}
-                  iconBackground="bg-transparent border border-[#E7E5EF]"
-                  iconColor="text-[#6255E7]"
+                  icon={<span className="text-xl font-black">↗</span>}
+                  iconBackground="bg-transparent border border-[#EDE5F7]"
+                  iconColor="text-[#9630FF]"
                 />
 
                 <StatCard
                   title="Total Views"
                   value={formatNumber(data.total_views)}
                   description="Views across your published CVs"
-                  icon={<Eye size={21} strokeWidth={1.6} />}
-                  iconBackground="bg-transparent border border-[#E7E5EF]"
-                  iconColor="text-[#6255E7]"
+                  icon={<span className="text-xl font-black">◉</span>}
+                  iconBackground="bg-transparent border border-[#EDE5F7]"
+                  iconColor="text-[#C11AFF]"
                 />
               </section>
 
-              {/* Recent CVs + Profile Strength */}
+              {/* Recent CVs and Profile */}
               <section className="grid gap-6 xl:grid-cols-3">
-
                 {/* Recent CVs */}
-                <div className="overflow-hidden rounded-[24px] border border-[#ECECF3] bg-white shadow-sm xl:col-span-2">
-                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#F0F0F5] px-5 py-5 sm:px-7">
+                <div className="overflow-hidden rounded-[26px] border border-[#EDE5F7] bg-white shadow-sm xl:col-span-2">
+                  <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#F1ECF6] px-5 py-6 sm:px-7">
                     <div>
                       <SectionLabel number="02">YOUR DOCUMENTS</SectionLabel>
 
-                      <div className="mt-2 flex items-center gap-3">
-                        <OutlineIcon>
-                          <FileText size={19} strokeWidth={1.7} />
-                        </OutlineIcon>
-                        <h3 className="text-lg font-bold tracking-tight text-[#17182B]">
-                          Your Recent CVs
-                        </h3>
-                      </div>
+                      <h3 className="mt-3 text-xl font-black tracking-tight text-[#21152F]">
+                        Your Recent CVs
+                      </h3>
 
-                      <p className="mt-2 text-xs text-gray-400">
+                      <p className="mt-1 text-xs text-[#9891A3]">
                         Keep track of your latest resumes.
                       </p>
                     </div>
@@ -322,25 +305,24 @@ export default function DashboardPage() {
                     <button
                       type="button"
                       onClick={() => navigate("/cvs")}
-                      className="inline-flex items-center gap-2 text-xs font-bold text-[#6255E7] transition hover:gap-3"
+                      className="inline-flex items-center gap-3 text-xs font-black text-[#7541FF] transition hover:gap-4"
                     >
-                      View all
-                      <ArrowRight size={15} />
+                      View all <span>→</span>
                     </button>
                   </div>
 
                   <div className="p-5 sm:p-7">
                     {cvs.length === 0 ? (
-                      <div className="rounded-2xl border border-dashed border-violet-200 bg-[#FBFAFF] px-5 py-12 text-center">
-                        <OutlineIcon className="mx-auto h-16 w-16">
-                          <FileText size={24} strokeWidth={1.6} />
-                        </OutlineIcon>
+                      <div className="rounded-2xl border border-dashed border-[#DCCBFF] bg-[#FBF9FF] px-5 py-12 text-center">
+                        <EditorialMark className="mx-auto h-14 w-14 rounded-2xl border border-[#EDE5F7] bg-white text-xl text-[#7541FF]">
+                          CV
+                        </EditorialMark>
 
-                        <h4 className="mt-4 font-bold text-gray-800">
+                        <h4 className="mt-4 font-black text-[#21152F]">
                           Your CV journey starts here
                         </h4>
 
-                        <p className="mx-auto mt-2 max-w-xs text-sm leading-6 text-gray-400">
+                        <p className="mx-auto mt-2 max-w-xs text-sm leading-6 text-[#9891A3]">
                           Create your first professional CV and
                           take the next step in your career.
                         </p>
@@ -348,10 +330,9 @@ export default function DashboardPage() {
                         <button
                           type="button"
                           onClick={() => navigate("/templates")}
-                          className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#6255E7] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#5144D5]"
+                          className="mt-5 rounded-xl bg-[#21152F] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#7541FF]"
                         >
-                          Explore Templates
-                          <ArrowUpRight size={15} />
+                          Explore Templates ↗
                         </button>
                       </div>
                     ) : (
@@ -360,21 +341,19 @@ export default function DashboardPage() {
                           <button
                             key={cv.id}
                             type="button"
-                            onClick={() =>
-                              navigate(`/cv-builder/${cv.id}`)
-                            }
-                            className="group flex w-full flex-col justify-between gap-4 rounded-2xl border border-[#EEEEF4] p-4 text-left transition hover:border-violet-200 hover:bg-[#FBFAFF] sm:flex-row sm:items-center"
+                            onClick={() => navigate(`/cv-builder/${cv.id}`)}
+                            className="group flex w-full flex-col justify-between gap-4 rounded-2xl border border-[#F0EBF6] p-4 text-left transition duration-300 hover:-translate-y-0.5 hover:border-[#DCCBFF] hover:bg-[#FCFAFF] sm:flex-row sm:items-center"
                           >
-                            <div className="flex min-w-0 items-center gap-3">
-                              <OutlineIcon className="h-12 w-12 rounded-xl">
-                                <FileText size={19} strokeWidth={1.6} />
-                              </OutlineIcon>
+                            <div className="flex min-w-0 items-center gap-4">
+                              <EditorialMark className="h-12 w-12 rounded-xl border border-[#EDE5F7] bg-gradient-to-br from-[#F6F0FF] to-[#FCEEFF] text-sm text-[#7541FF]">
+                                {String(index + 1).padStart(2, "0")}
+                              </EditorialMark>
 
                               <div className="min-w-0">
-                                <h4 className="truncate text-sm font-bold text-gray-800">
+                                <h4 className="truncate text-sm font-black text-[#21152F]">
                                   {cv.title}
                                 </h4>
-                                <p className="mt-1 text-xs text-gray-400">
+                                <p className="mt-1 text-xs text-[#9891A3]">
                                   Updated {formatDate(cv.updated_at)}
                                 </p>
                               </div>
@@ -382,30 +361,22 @@ export default function DashboardPage() {
 
                             <div className="flex items-center justify-between gap-3 sm:justify-end">
                               <span
-                                className={`inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[10px] font-bold ${
-                                  cv.status === "published"
-                                    ? "bg-emerald-50 text-emerald-600"
-                                    : "bg-amber-50 text-amber-600"
-                                }`}
+                                className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-[9px] font-black uppercase tracking-wider ${cv.status === "published"
+                                    ? "border-emerald-100 bg-emerald-50 text-emerald-700"
+                                    : "border-amber-100 bg-amber-50 text-amber-700"
+                                  }`}
                               >
                                 <span className="h-1.5 w-1.5 rounded-full bg-current" />
-                                {cv.status === "published"
-                                  ? "Published"
-                                  : "Draft"}
+                                {cv.status === "published" ? "Published" : "Draft"}
                               </span>
 
-                              <span className="flex items-center gap-1.5 text-xs text-gray-400">
-                                <Eye size={14} />
-                                {formatNumber(cv.total_views)}
-                                <span className="hidden sm:inline">
-                                  views
-                                </span>
+                              <span className="text-xs text-[#9891A3]">
+                                ◉ {formatNumber(cv.total_views)} views
                               </span>
 
-                              <ArrowUpRight
-                                size={17}
-                                className="text-gray-300 transition group-hover:translate-x-1 group-hover:text-[#6255E7]"
-                              />
+                              <span className="text-[#7541FF] transition-transform group-hover:translate-x-1">
+                                ↗
+                              </span>
                             </div>
                           </button>
                         ))}
@@ -415,19 +386,14 @@ export default function DashboardPage() {
                 </div>
 
                 {/* Profile Completion */}
-                <div className="rounded-[24px] border border-[#ECECF3] bg-white p-6 shadow-sm sm:p-7">
+                <div className="rounded-[26px] border border-[#EDE5F7] bg-white p-6 shadow-sm sm:p-7">
                   <SectionLabel number="03">YOUR PROFILE</SectionLabel>
 
-                  <div className="mt-3 flex items-center gap-3">
-                    <OutlineIcon>
-                      <UserRound size={19} strokeWidth={1.7} />
-                    </OutlineIcon>
-                    <h3 className="font-bold text-[#17182B]">
-                      Profile Strength
-                    </h3>
-                  </div>
+                  <h3 className="mt-3 text-xl font-black text-[#21152F]">
+                    Profile Strength
+                  </h3>
 
-                  <p className="mt-2 text-xs leading-5 text-gray-400">
+                  <p className="mt-2 text-xs leading-5 text-[#9891A3]">
                     Build a stronger professional profile.
                   </p>
 
@@ -435,37 +401,35 @@ export default function DashboardPage() {
                     <div
                       className="relative flex h-40 w-40 items-center justify-center rounded-full"
                       style={{
-                        background: `conic-gradient(#6255E7 ${completionPercentage}%, #F0EEFF 0)`,
+                        background: `conic-gradient(#7541FF ${completionPercentage}%, #F0EBF6 0)`,
                       }}
                     >
                       <div className="flex h-[126px] w-[126px] flex-col items-center justify-center rounded-full bg-white">
-                        <span className="text-4xl font-bold tracking-tight text-[#17182B]">
+                        <span className="text-4xl font-black tracking-tight text-[#21152F]">
                           {completionPercentage}%
                         </span>
-                        <span className="mt-1 text-[10px] font-medium text-gray-400">
+                        <span className="mt-1 text-[9px] font-bold uppercase tracking-widest text-[#9891A3]">
                           Completed
                         </span>
                       </div>
                     </div>
                   </div>
 
-                  <div className="rounded-2xl border border-[#ECEAF5] bg-transparent p-4">
+                  <div className="rounded-2xl border border-[#EDE5F7] bg-[#FBF9FF] p-4">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-medium text-gray-500">
+                      <span className="font-semibold text-[#81798D]">
                         Completed fields
                       </span>
-                      <span className="font-bold text-[#6255E7]">
+                      <span className="font-black text-[#7541FF]">
                         {completion?.completed_fields ?? 0}/
                         {completion?.total_fields ?? 0}
                       </span>
                     </div>
 
-                    <div className="mt-3 h-2 overflow-hidden rounded-full bg-violet-100">
+                    <div className="mt-3 h-2 overflow-hidden rounded-full bg-[#EDE5F7]">
                       <div
-                        className="h-full rounded-full bg-[#6255E7] transition-all duration-700"
-                        style={{
-                          width: `${completionPercentage}%`,
-                        }}
+                        className="h-full rounded-full bg-gradient-to-r from-[#7541FF] to-[#C11AFF] transition-all duration-700"
+                        style={{ width: `${completionPercentage}%` }}
                       />
                     </div>
                   </div>
@@ -473,46 +437,39 @@ export default function DashboardPage() {
                   <button
                     type="button"
                     onClick={() => navigate("/profile")}
-                    className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl border border-[#E7E5EF] py-3 text-xs font-bold text-[#6255E7] transition hover:border-[#6255E7] hover:bg-[#6255E7] hover:text-white"
+                    className="mt-5 flex w-full items-center justify-center gap-3 rounded-xl border border-[#EDE5F7] py-3 text-xs font-black text-[#7541FF] transition hover:border-[#7541FF] hover:bg-gradient-to-r hover:from-[#7541FF] hover:to-[#9630FF] hover:text-white"
                   >
-                    Improve Your Profile
-                    <ArrowRight size={15} />
+                    Improve Your Profile <span>→</span>
                   </button>
                 </div>
               </section>
 
-              {/* Performance + Activity */}
+              {/* Performance and Activity */}
               <section className="grid gap-6 xl:grid-cols-2">
-
-                {/* CV Views */}
-                <div className="rounded-[24px] border border-[#ECECF3] bg-white p-5 shadow-sm sm:p-7">
+                {/* CV Performance */}
+                <div className="rounded-[26px] border border-[#EDE5F7] bg-white p-5 shadow-sm sm:p-7">
                   <SectionLabel number="04">AUDIENCE</SectionLabel>
 
                   <div className="mt-3 flex items-start justify-between gap-3">
                     <div>
-                      <div className="flex items-center gap-3">
-                        <OutlineIcon>
-                          <TrendingUp size={19} strokeWidth={1.7} />
-                        </OutlineIcon>
-                        <h3 className="font-bold text-[#17182B]">
-                          CV Performance
-                        </h3>
-                      </div>
-                      <p className="mt-2 text-xs text-gray-400">
+                      <h3 className="text-xl font-black text-[#21152F]">
+                        CV Performance
+                      </h3>
+                      <p className="mt-2 text-xs text-[#9891A3]">
                         Your CV views over the last 7 days.
                       </p>
                     </div>
 
-                    <span className="rounded-lg border border-[#E7E5EF] px-3 py-2 text-[10px] font-bold tracking-wide text-[#6255E7]">
+                    <span className="rounded-full border border-[#EDE5F7] bg-[#FBF9FF] px-3 py-2 text-[9px] font-black tracking-widest text-[#7541FF]">
                       7 DAYS
                     </span>
                   </div>
 
                   {dailyViews.length === 0 ? (
-                    <div className="flex h-48 flex-col items-center justify-center text-sm text-gray-400">
-                      <OutlineIcon>
-                        <Eye size={19} />
-                      </OutlineIcon>
+                    <div className="flex h-48 flex-col items-center justify-center text-sm text-[#9891A3]">
+                      <EditorialMark className="h-12 w-12 rounded-2xl border border-[#EDE5F7] bg-[#FBF9FF] text-xl text-[#7541FF]">
+                        ◉
+                      </EditorialMark>
                       <p className="mt-3">No view data available yet.</p>
                     </div>
                   ) : (
@@ -529,13 +486,13 @@ export default function DashboardPage() {
                               key={item.date}
                               className="group flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-3"
                             >
-                              <span className="text-[10px] font-bold text-gray-500">
+                              <span className="text-[10px] font-bold text-[#81798D]">
                                 {formatNumber(item.views)}
                               </span>
 
                               <div className="flex h-[125px] w-full items-end justify-center">
                                 <div
-                                  className="w-full max-w-10 rounded-t-xl bg-gradient-to-t from-[#6255E7] to-[#A78BFA] transition-all duration-500 group-hover:from-[#5144D5] group-hover:to-[#8B7CF6]"
+                                  className="w-full max-w-10 rounded-t-lg bg-gradient-to-t from-[#7541FF] to-[#C11AFF] transition-all duration-500 group-hover:from-[#9630FF] group-hover:to-[#E18AFF]"
                                   style={{
                                     height: `${height}%`,
                                     minHeight: item.views > 0 ? "5px" : "0",
@@ -543,12 +500,11 @@ export default function DashboardPage() {
                                 />
                               </div>
 
-                              <span className="text-[10px] font-medium text-gray-400">
-                                {new Date(
-                                  `${item.date}T00:00:00`
-                                ).toLocaleDateString("en-IN", {
-                                  weekday: "short",
-                                })}
+                              <span className="text-[10px] font-semibold text-[#9891A3]">
+                                {new Date(`${item.date}T00:00:00`).toLocaleDateString(
+                                  "en-IN",
+                                  { weekday: "short" }
+                                )}
                               </span>
                             </div>
                           );
@@ -557,37 +513,31 @@ export default function DashboardPage() {
                     </div>
                   )}
 
-                  <div className="mt-5 flex items-center gap-2 border-t border-gray-100 pt-4">
-                    <span className="h-2.5 w-2.5 rounded-full bg-[#6255E7]" />
-                    <span className="text-[11px] text-gray-400">
+                  <div className="mt-5 flex items-center gap-3 border-t border-[#F1ECF6] pt-4">
+                    <span className="h-2 w-2 rounded-full bg-gradient-to-r from-[#7541FF] to-[#C11AFF]" />
+                    <span className="text-[10px] font-semibold text-[#9891A3]">
                       Daily CV views
                     </span>
                   </div>
                 </div>
 
                 {/* Recent Activity */}
-                <div className="rounded-[24px] border border-[#ECECF3] bg-white p-5 shadow-sm sm:p-7">
+                <div className="rounded-[26px] border border-[#EDE5F7] bg-white p-5 shadow-sm sm:p-7">
                   <SectionLabel number="05">TIMELINE</SectionLabel>
 
-                  <div className="mt-3">
-                    <div className="flex items-center gap-3">
-                      <OutlineIcon>
-                        <Activity size={19} strokeWidth={1.7} />
-                      </OutlineIcon>
-                      <h3 className="font-bold text-[#17182B]">
-                        Recent Activity
-                      </h3>
-                    </div>
-                    <p className="mt-2 text-xs text-gray-400">
-                      Your latest account activities.
-                    </p>
-                  </div>
+                  <h3 className="mt-3 text-xl font-black text-[#21152F]">
+                    Recent Activity
+                  </h3>
+
+                  <p className="mt-2 text-xs text-[#9891A3]">
+                    Your latest account activities.
+                  </p>
 
                   {activities.length === 0 ? (
-                    <div className="flex h-48 flex-col items-center justify-center text-sm text-gray-400">
-                      <OutlineIcon>
-                        <Clock3 size={19} />
-                      </OutlineIcon>
+                    <div className="flex h-48 flex-col items-center justify-center text-sm text-[#9891A3]">
+                      <EditorialMark className="h-12 w-12 rounded-2xl border border-[#EDE5F7] bg-[#FBF9FF] text-xl text-[#7541FF]">
+                        •
+                      </EditorialMark>
                       <p className="mt-3">No recent activity yet.</p>
                     </div>
                   ) : (
@@ -595,25 +545,25 @@ export default function DashboardPage() {
                       {activities.slice(0, 5).map((activity, index) => (
                         <div
                           key={activity.id}
-                          className="relative flex items-start gap-3"
+                          className="relative flex items-start gap-4"
                         >
                           {index !== activities.slice(0, 5).length - 1 && (
-                            <div className="absolute left-[19px] top-10 h-7 w-px bg-gray-100" />
+                            <div className="absolute left-[22px] top-11 h-7 w-px bg-[#EDE5F7]" />
                           )}
 
                           <ActivityMarker type={activity.activity_type} />
 
                           <div className="min-w-0 flex-1 pt-0.5">
-                            <p className="text-xs font-bold text-gray-800">
+                            <p className="text-xs font-black text-[#21152F]">
                               {activity.activity_label}
                             </p>
 
-                            <p className="mt-1 break-words text-xs leading-5 text-gray-400">
+                            <p className="mt-1 break-words text-xs leading-5 text-[#9891A3]">
                               {activity.description}
                             </p>
 
-                            <p className="mt-2 flex items-center gap-2 text-[10px] font-medium text-gray-400">
-                              <Clock3 size={12} />
+                            <p className="mt-2 flex items-center gap-2 text-[9px] font-semibold text-[#AAA3B4]">
+                              <span>◷</span>
                               {formatRelativeDate(activity.created_at)}
                             </p>
                           </div>
@@ -627,11 +577,12 @@ export default function DashboardPage() {
           )}
 
           {/* Footer */}
-          <footer className="flex flex-col items-center justify-between gap-2 border-t border-gray-200 pt-6 text-center text-[11px] text-gray-400 sm:flex-row sm:text-left">
-            <p>
+          <footer className="flex flex-col items-center justify-between gap-3 border-t border-[#EDE5F7] pt-6 text-center sm:flex-row sm:text-left">
+            <p className="text-[10px] text-[#9891A3]">
               © {new Date().getFullYear()} EXEDU. All rights reserved.
             </p>
-            <p className="font-medium tracking-wide">
+
+            <p className="text-[9px] font-black tracking-[0.18em] text-[#9891A3]">
               MADE FOR YOUR NEXT OPPORTUNITY
             </p>
           </footer>

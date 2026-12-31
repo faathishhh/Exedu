@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
+import StudioTheme from "./StudioTheme";
 
 import api from "../lib/axios";
 import { exportCVToPDF } from "../utils/exportCVToPDF";
@@ -217,6 +218,7 @@ export default function CVBuilderPage() {
   if (isCVLoading) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#F7F6F2] px-5">
+        <StudioTheme/>
         <div className="w-full max-w-sm rounded-[28px] border border-[#EAE7DF] bg-white p-10 text-center shadow-sm">
           <div className="mx-auto flex h-16 w-16 items-center justify-center text-[#6255E7]">
             <LoadingMark />

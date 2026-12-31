@@ -1,4 +1,4 @@
-
+import ExeduTheme from "./ExeduTheme";
 import { useEffect, useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
@@ -508,6 +508,7 @@ export default function SettingsPage() {
 
           {/* HERO */}
           <section className="relative mb-8 overflow-hidden rounded-[28px] bg-gradient-to-br from-[#211B4B] via-[#30236E] to-[#6255E7] p-6 text-white shadow-xl shadow-violet-200 sm:p-9">
+            <ExeduTheme />
             <div className="pointer-events-none absolute -right-20 -top-28 h-72 w-72 rounded-full border-[35px] border-white/5" />
 
             <div className="pointer-events-none absolute -bottom-32 right-28 h-64 w-64 rounded-full bg-violet-300/10 blur-3xl" />
