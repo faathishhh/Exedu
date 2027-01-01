@@ -66,12 +66,12 @@ function SectionHeading({
 }) {
   return (
     <div className="mb-7 flex items-start gap-4">
-      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#F0EEFF] text-[#6255E7]">
+      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#F4F4F5] text-[#0B0B0C]">
         <Icon size={21} />
       </div>
 
       <div>
-        <h2 className="text-base font-bold tracking-tight text-[#17182B]">
+        <h2 className="text-base font-bold tracking-tight text-[#0B0B0C]">
           {title}
         </h2>
 
@@ -117,7 +117,7 @@ function Field({
         placeholder={placeholder || label}
         required={required}
         minLength={minLength}
-        className="w-full rounded-xl border border-gray-200 bg-[#FAFAFD] px-4 py-3 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 hover:border-gray-300 focus:border-[#6255E7] focus:bg-white focus:ring-4 focus:ring-violet-100"
+        className="w-full rounded-xl border border-gray-200 bg-[#F9F9F9] px-4 py-3 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 hover:border-gray-300 focus:border-[#0B0B0C] focus:bg-white focus:ring-4 focus:ring-zinc-100"
       />
     </div>
   );
@@ -153,13 +153,13 @@ function PasswordField({
           onChange={(event) => onChange(event.target.value)}
           required
           minLength={label === "Current Password" ? undefined : 8}
-          className="w-full rounded-xl border border-gray-200 bg-[#FAFAFD] px-4 py-3 pr-12 text-sm outline-none transition focus:border-[#6255E7] focus:bg-white focus:ring-4 focus:ring-violet-100"
+          className="w-full rounded-xl border border-gray-200 bg-[#F9F9F9] px-4 py-3 pr-12 text-sm outline-none transition focus:border-[#0B0B0C] focus:bg-white focus:ring-4 focus:ring-zinc-100"
         />
 
         <button
           type="button"
           onClick={onToggle}
-          className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#6255E7]"
+          className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#0B0B0C]"
           aria-label={visible ? "Hide password" : "Show password"}
         >
           {visible ? <EyeOff size={17} /> : <Eye size={17} />}
@@ -205,7 +205,7 @@ function Toggle({
         disabled={disabled}
         onClick={() => onChange(!checked)}
         className={`relative h-6 w-11 shrink-0 rounded-full transition disabled:opacity-50 ${
-          checked ? "bg-[#6255E7]" : "bg-gray-300"
+          checked ? "bg-[#0B0B0C]" : "bg-gray-300"
         }`}
       >
         <span
@@ -431,7 +431,7 @@ export default function SettingsPage() {
   // ==========================================
 
   const saveButtonClass =
-    "inline-flex items-center justify-center gap-2 rounded-xl bg-[#6255E7] px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-violet-200 transition hover:-translate-y-0.5 hover:bg-[#5144D5] disabled:cursor-not-allowed disabled:opacity-50";
+    "inline-flex items-center justify-center gap-2 rounded-xl bg-[#0B0B0C] px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-zinc-200 transition hover:-translate-y-0.5 hover:bg-[#323236] disabled:cursor-not-allowed disabled:opacity-50";
 
   // ==========================================
   // LOADING STATE
@@ -439,9 +439,9 @@ export default function SettingsPage() {
 
   if (accountQuery.isLoading || preferencesQuery.isLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#F7F8FC]">
+      <div className="flex min-h-screen items-center justify-center bg-[#F9F9F9]">
         <LoaderCircle
-          className="animate-spin text-[#6255E7]"
+          className="animate-spin text-[#0B0B0C]"
           size={32}
         />
       </div>
@@ -458,10 +458,10 @@ export default function SettingsPage() {
     !preferences
   ) {
     return (
-      <div className="min-h-screen bg-[#F7F8FC]">
+      <div className="min-h-screen bg-[#F9F9F9]">
         <Sidebar />
 
-        <div className="p-4 md:ml-[260px] md:p-8">
+        <div className="p-4 md:ml-[268px] md:p-8">
           <Header />
 
           <div className="mt-10 rounded-2xl border border-red-100 bg-white p-8 text-center">
@@ -483,7 +483,7 @@ export default function SettingsPage() {
                 accountQuery.refetch();
                 preferencesQuery.refetch();
               }}
-              className="mt-5 rounded-xl bg-[#6255E7] px-5 py-3 text-sm font-semibold text-white"
+              className="mt-5 rounded-xl bg-[#0B0B0C] px-5 py-3 text-sm font-semibold text-white"
             >
               Try Again
             </button>
@@ -498,23 +498,22 @@ export default function SettingsPage() {
   // ==========================================
 
   return (
-    <div className="min-h-screen bg-[#F7F8FC]">
+    <div className="min-h-screen bg-[#F9F9F9]">
       <Sidebar />
 
-      <div className="min-h-screen min-w-0 md:ml-[260px]">
+      <div className="min-h-screen min-w-0 md:ml-[268px]">
         <Header />
 
         <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-9 lg:py-9">
 
           {/* HERO */}
-          <section className="relative mb-8 overflow-hidden rounded-[28px] bg-gradient-to-br from-[#211B4B] via-[#30236E] to-[#6255E7] p-6 text-white shadow-xl shadow-violet-200 sm:p-9">
+          <section className="relative mb-8 overflow-hidden rounded-[28px] border border-black/10 bg-[#F9F9F9] p-6 text-[#0B0B0C] shadow-xl shadow-zinc-200 sm:p-9">
             <ExeduTheme />
-            <div className="pointer-events-none absolute -right-20 -top-28 h-72 w-72 rounded-full border-[35px] border-white/5" />
+            <div className="pointer-events-none absolute -right-20 -top-28 h-72 w-72 rounded-full border-[35px] border-black/15" />
 
-            <div className="pointer-events-none absolute -bottom-32 right-28 h-64 w-64 rounded-full bg-violet-300/10 blur-3xl" />
 
             <div className="relative z-10 max-w-xl">
-              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-violet-100">
+              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-black/15 bg-white/80 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-[#45454B]">
                 <Sparkles size={13} />
                 Workspace preferences
               </div>
@@ -525,13 +524,13 @@ export default function SettingsPage() {
                 Your preferences.
               </h1>
 
-              <p className="mt-4 max-w-md text-sm leading-7 text-violet-100/80">
+              <p className="mt-4 max-w-md text-sm leading-7 text-[#45454B]">
                 Make EXEDU feel like yours. Manage your identity, protect
                 your account and personalize your workspace.
               </p>
 
               <div className="mt-7 flex flex-wrap items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/20 bg-white/15 text-lg font-bold">
+                <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-black/15 bg-white/80 text-lg font-bold">
                   {user?.full_name?.charAt(0)?.toUpperCase() || "U"}
                 </div>
 
@@ -540,18 +539,18 @@ export default function SettingsPage() {
                     {user?.full_name || "EXEDU User"}
                   </p>
 
-                  <p className="mt-0.5 text-xs text-violet-200">
+                  <p className="mt-0.5 text-xs text-[#45454B]">
                     {user?.email || ""}
                   </p>
                 </div>
               </div>
             </div>
 
-            <div className="absolute bottom-8 right-9 hidden h-36 w-36 items-center justify-center rounded-full border border-white/10 bg-white/5 lg:flex">
+            <div className="absolute bottom-8 right-9 hidden h-36 w-36 items-center justify-center rounded-full border border-black/15 bg-white/80 lg:flex">
               <Settings2
                 size={68}
                 strokeWidth={1}
-                className="text-white/40"
+                className="text-[#45454B]"
               />
             </div>
           </section>
@@ -576,7 +575,7 @@ export default function SettingsPage() {
                         onClick={() => goToSection(section.id)}
                         className={`flex items-center justify-between rounded-xl px-3 py-3 text-left text-sm font-semibold transition ${
                           active
-                            ? "bg-[#F0EEFF] text-[#6255E7]"
+                            ? "bg-[#F4F4F5] text-[#0B0B0C]"
                             : "text-gray-500 hover:bg-gray-50 hover:text-gray-900"
                         }`}
                       >
@@ -591,8 +590,8 @@ export default function SettingsPage() {
                   })}
                 </div>
 
-                <div className="mt-4 rounded-xl bg-[#F8F7FF] p-4">
-                  <Shield size={19} className="text-[#6255E7]" />
+                <div className="mt-4 rounded-xl bg-[#F4F4F5] p-4">
+                  <Shield size={19} className="text-[#0B0B0C]" />
 
                   <p className="mt-3 text-xs font-bold text-gray-800">
                     Your account matters
@@ -705,10 +704,10 @@ export default function SettingsPage() {
                     />
                   </div>
 
-                  <div className="flex items-start gap-2 rounded-xl bg-[#F8F7FF] p-4 text-xs leading-5 text-gray-500">
+                  <div className="flex items-start gap-2 rounded-xl bg-[#F4F4F5] p-4 text-xs leading-5 text-gray-500">
                     <LockKeyhole
                       size={16}
-                      className="mt-0.5 shrink-0 text-[#6255E7]"
+                      className="mt-0.5 shrink-0 text-[#0B0B0C]"
                     />
 
                     Use at least 8 characters. You will be logged out
@@ -797,7 +796,7 @@ export default function SettingsPage() {
                   {/* PROFILE VISIBILITY */}
                   <div className="rounded-2xl border border-gray-100 p-4">
                     <div className="mb-3 flex items-center gap-3">
-                      <div className="rounded-xl bg-[#F0EEFF] p-2.5 text-[#6255E7]">
+                      <div className="rounded-xl bg-[#F4F4F5] p-2.5 text-[#0B0B0C]">
                         <Eye size={18} />
                       </div>
 
@@ -822,7 +821,7 @@ export default function SettingsPage() {
                             | "private",
                         })
                       }
-                      className="w-full rounded-xl border border-gray-200 bg-[#FAFAFD] px-4 py-3 text-sm outline-none focus:border-[#6255E7] disabled:opacity-50"
+                      className="w-full rounded-xl border border-gray-200 bg-[#F9F9F9] px-4 py-3 text-sm outline-none focus:border-[#0B0B0C] disabled:opacity-50"
                     >
                       <option value="private">Private</option>
                       <option value="public">Public</option>
@@ -832,7 +831,7 @@ export default function SettingsPage() {
                   {/* DEFAULT DASHBOARD */}
                   <div className="rounded-2xl border border-gray-100 p-4">
                     <div className="mb-3 flex items-center gap-3">
-                      <div className="rounded-xl bg-[#F0EEFF] p-2.5 text-[#6255E7]">
+                      <div className="rounded-xl bg-[#F4F4F5] p-2.5 text-[#0B0B0C]">
                         <LayoutDashboard size={18} />
                       </div>
 
@@ -856,7 +855,7 @@ export default function SettingsPage() {
                             UserPreferences["default_dashboard_view"],
                         })
                       }
-                      className="w-full rounded-xl border border-gray-200 bg-[#FAFAFD] px-4 py-3 text-sm outline-none focus:border-[#6255E7] disabled:opacity-50"
+                      className="w-full rounded-xl border border-gray-200 bg-[#F9F9F9] px-4 py-3 text-sm outline-none focus:border-[#0B0B0C] disabled:opacity-50"
                     >
                       <option value="overview">Overview</option>
                       <option value="my_cvs">My CVs</option>

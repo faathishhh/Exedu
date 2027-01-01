@@ -9,7 +9,7 @@ const api = axios.create({
   timeout: 30000,
 });
 
-// Attach the access token to authenticated requests.
+// Attach access token to authenticated requests.
 api.interceptors.request.use(
   (config) => {
     const accessToken = localStorage.getItem("access");
@@ -21,6 +21,26 @@ api.interceptors.request.use(
     return config;
   },
   (error) => Promise.reject(error),
+);
+
+// Handle API responses and errors.
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response) {
+      console.error(
+        "API Error:",
+        error.response.status,
+        error.response.data,
+      );
+    } else if (error.request) {
+      console.error("API Server Unreachable:", error.message);
+    } else {
+      console.error("Request Error:", error.message);
+    }
+
+    return Promise.reject(error);
+  },
 );
 
 export default api;

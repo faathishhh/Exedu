@@ -44,11 +44,11 @@ function SectionLabel({
 }) {
   return (
     <div className="flex items-center gap-3">
-      <span className="text-[10px] font-bold tracking-[0.16em] text-[#A5A2B8]">
+      <span className="text-[10px] font-bold tracking-[0.16em] text-[#62626A]">
         {number}
       </span>
-      <span className="h-px w-6 bg-[#C9C2FA]" />
-      <span className="text-[10px] font-bold tracking-[0.16em] text-[#858397]">
+      <span className="h-px w-6 bg-[#A1A1AA]" />
+      <span className="text-[10px] font-bold tracking-[0.16em] text-[#62626A]">
         {children}
       </span>
     </div>
@@ -64,7 +64,7 @@ function OutlineIcon({
 }) {
   return (
     <div
-      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#E7E5EF] bg-transparent text-[#6255E7] ${className}`}
+      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#E4E4E7] bg-transparent text-[#0B0B0C] ${className}`}
     >
       {children}
     </div>
@@ -107,43 +107,42 @@ export default function AnalyticsPage() {
     : 0;
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[#F7F8FC]">
+    <div className="min-h-screen overflow-x-hidden bg-[#F9F9F9]">
       <Sidebar />
 
-      <main className="min-h-screen min-w-0 md:ml-[260px]">
+      <main className="min-h-screen min-w-0 md:ml-[268px]">
         <Header />
 
         <div className="ex-page mx-auto max-w-[1600px] space-y-8 p-4 sm:p-6 lg:p-10">
 
           {/* Editorial Hero */}
-          <section className="relative isolate overflow-hidden rounded-[28px] bg-[#211B55] p-6 text-white sm:p-9 lg:p-10">
+          <section className="relative isolate overflow-hidden rounded-[28px] border border-black/10 bg-[#F9F9F9] p-6 text-[#0B0B0C] sm:p-9 lg:p-10">
              <ExeduHero />
-            <div className="pointer-events-none absolute -right-16 -top-24 -z-10 h-80 w-80 rounded-full border-[45px] border-white/[0.055]" />
-            <div className="pointer-events-none absolute bottom-0 right-36 -z-10 h-56 w-56 rounded-full bg-[#8B7CF6]/20 blur-3xl" />
-            <div className="pointer-events-none absolute right-8 top-4 -z-10 hidden text-[180px] font-black leading-none text-white/[0.035] lg:block">
+            <div className="pointer-events-none absolute -right-16 -top-24 -z-10 h-80 w-80 rounded-full border-[45px] border-black/15" />
+            <div className="pointer-events-none absolute right-8 top-4 -z-10 hidden text-[180px] font-black leading-none text-[#45454B] lg:block">
               A
             </div>
 
             <div className="relative flex flex-col justify-between gap-7 md:flex-row md:items-end">
               <div className="max-w-2xl">
                 <div className="mb-6 flex flex-wrap items-center gap-3">
-                  <span className="rounded-md border border-white/20 bg-white/10 px-3 py-1.5 text-[10px] font-bold tracking-[0.18em] text-violet-100">
+                  <span className="rounded-md border border-black/15 bg-white/80 px-3 py-1.5 text-[10px] font-bold tracking-[0.18em] text-[#45454B]">
                     PERFORMANCE INSIGHTS
                   </span>
-                  <span className="text-[10px] tracking-[0.12em] text-violet-200/60">
+                  <span className="text-[10px] tracking-[0.12em] text-[#45454B]">
                     EXEDU / 02
                   </span>
                 </div>
 
-                <p className="text-sm font-medium text-violet-200/80">
+                <p className="text-sm font-medium text-[#45454B]">
                   Measure your professional growth.
                 </p>
 
                 <h1 className="mt-2 text-4xl font-bold tracking-[-0.05em] sm:text-5xl">
-                  Analytics<span className="text-[#A78BFA]">.</span>
+                  Analytics<span className="text-[#52525B]">.</span>
                 </h1>
 
-                <p className="mt-4 max-w-lg text-sm leading-7 text-violet-100/75 sm:text-base">
+                <p className="mt-4 max-w-lg text-sm leading-7 text-[#45454B] sm:text-base">
                   Understand your CV performance, monitor your audience,
                   and discover how your professional profile is growing.
                 </p>
@@ -153,7 +152,7 @@ export default function AnalyticsPage() {
                 type="button"
                 onClick={() => refetch()}
                 disabled={isFetching}
-                className="inline-flex shrink-0 items-center justify-center gap-3 rounded-xl border border-white/20 bg-transparent px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10 disabled:opacity-50"
+                className="inline-flex shrink-0 items-center justify-center gap-3 rounded-xl border border-black/15 bg-white/80 px-5 py-3.5 text-sm font-semibold text-[#0B0B0C] transition hover:bg-white/80 disabled:opacity-50"
               >
                 <RefreshCw
                   size={17}
@@ -167,9 +166,9 @@ export default function AnalyticsPage() {
 
           {/* Loading */}
           {isLoading && (
-            <div className="flex min-h-[300px] items-center justify-center rounded-2xl border border-[#ECECF3] bg-white">
+            <div className="flex min-h-[300px] items-center justify-center rounded-2xl border border-[#E4E4E7] bg-white">
               <div className="text-center">
-                <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-violet-100 border-t-[#6255E7]" />
+                <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-zinc-100 border-t-[#0B0B0C]" />
                 <p className="mt-4 text-sm text-gray-500">
                   Loading analytics...
                 </p>
@@ -195,7 +194,7 @@ export default function AnalyticsPage() {
               <button
                 type="button"
                 onClick={() => refetch()}
-                className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#6255E7] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#5144D5]"
+                className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#0B0B0C] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#323236]"
               >
                 <RefreshCw size={15} />
                 Try Again
@@ -214,7 +213,7 @@ export default function AnalyticsPage() {
                       PERFORMANCE OVERVIEW
                     </SectionLabel>
 
-                    <h2 className="mt-3 text-2xl font-bold tracking-[-0.04em] text-[#17182B]">
+                    <h2 className="mt-3 text-2xl font-bold tracking-[-0.04em] text-[#0B0B0C]">
                       Your numbers
                     </h2>
 
@@ -234,8 +233,8 @@ export default function AnalyticsPage() {
                     value={formatNumber(statistics?.total_cvs ?? 0)}
                     description="All your created CVs"
                     icon={<FileText size={21} strokeWidth={1.6} />}
-                    iconBackground="bg-transparent border border-[#E7E5EF]"
-                    iconColor="text-[#6255E7]"
+                    iconBackground="bg-transparent border border-[#E4E4E7]"
+                    iconColor="text-[#0B0B0C]"
                   />
 
                   <StatCard
@@ -243,8 +242,8 @@ export default function AnalyticsPage() {
                     value={formatNumber(statistics?.published_cvs ?? 0)}
                     description={`${statistics?.private_published_cvs ?? 0} private published CVs`}
                     icon={<Globe2 size={21} strokeWidth={1.6} />}
-                    iconBackground="bg-transparent border border-[#E7E5EF]"
-                    iconColor="text-[#6255E7]"
+                    iconBackground="bg-transparent border border-[#E4E4E7]"
+                    iconColor="text-[#0B0B0C]"
                   />
 
                   <StatCard
@@ -252,8 +251,8 @@ export default function AnalyticsPage() {
                     value={formatNumber(data.total_views)}
                     description="Views across your published CVs"
                     icon={<Eye size={21} strokeWidth={1.6} />}
-                    iconBackground="bg-transparent border border-[#E7E5EF]"
-                    iconColor="text-[#6255E7]"
+                    iconBackground="bg-transparent border border-[#E4E4E7]"
+                    iconColor="text-[#0B0B0C]"
                   />
 
                   <StatCard
@@ -261,8 +260,8 @@ export default function AnalyticsPage() {
                     value={formatNumber(statistics?.draft_cvs ?? 0)}
                     description="CVs waiting to be published"
                     icon={<FileText size={21} strokeWidth={1.6} />}
-                    iconBackground="bg-transparent border border-[#E7E5EF]"
-                    iconColor="text-[#6255E7]"
+                    iconBackground="bg-transparent border border-[#E4E4E7]"
+                    iconColor="text-[#0B0B0C]"
                   />
 
                   <StatCard
@@ -270,8 +269,8 @@ export default function AnalyticsPage() {
                     value={formatNumber(publicCVs)}
                     description="CVs available through public links"
                     icon={<ArrowUpRight size={21} strokeWidth={1.6} />}
-                    iconBackground="bg-transparent border border-[#E7E5EF]"
-                    iconColor="text-[#6255E7]"
+                    iconBackground="bg-transparent border border-[#E4E4E7]"
+                    iconColor="text-[#0B0B0C]"
                   />
 
                   <StatCard
@@ -279,15 +278,15 @@ export default function AnalyticsPage() {
                     value={formatNumber(averageViews)}
                     description="Average views per CV"
                     icon={<TrendingUp size={21} strokeWidth={1.6} />}
-                    iconBackground="bg-transparent border border-[#E7E5EF]"
-                    iconColor="text-[#6255E7]"
+                    iconBackground="bg-transparent border border-[#E4E4E7]"
+                    iconColor="text-[#0B0B0C]"
                   />
                 </div>
               </section>
 
               {/* CV Views Chart */}
-              <section className="overflow-hidden rounded-[24px] border border-[#ECECF3] bg-white shadow-sm">
-                <div className="flex flex-col justify-between gap-4 border-b border-[#F0F0F5] p-5 sm:flex-row sm:items-center sm:p-7">
+              <section className="overflow-hidden rounded-[24px] border border-[#E4E4E7] bg-white shadow-sm">
+                <div className="flex flex-col justify-between gap-4 border-b border-[#E4E4E7] p-5 sm:flex-row sm:items-center sm:p-7">
                   <div>
                     <SectionLabel number="02">
                       AUDIENCE ACTIVITY
@@ -297,7 +296,7 @@ export default function AnalyticsPage() {
                       <OutlineIcon>
                         <BarChart3 size={19} strokeWidth={1.7} />
                       </OutlineIcon>
-                      <h2 className="text-lg font-bold text-[#17182B]">
+                      <h2 className="text-lg font-bold text-[#0B0B0C]">
                         CV Views
                       </h2>
                     </div>
@@ -307,7 +306,7 @@ export default function AnalyticsPage() {
                     </p>
                   </div>
 
-                  <span className="w-fit rounded-lg border border-[#E7E5EF] px-3 py-2 text-[10px] font-bold tracking-[0.12em] text-[#6255E7]">
+                  <span className="w-fit rounded-lg border border-[#E4E4E7] px-3 py-2 text-[10px] font-bold tracking-[0.12em] text-[#0B0B0C]">
                     LAST 7 DAYS
                   </span>
                 </div>
@@ -348,9 +347,9 @@ export default function AnalyticsPage() {
                               <div
                                 className={`w-full max-w-12 rounded-t-xl transition-all duration-500 ${
                                   index === dailyViews.length - 1
-                                    ? "bg-[#6255E7]"
-                                    : "bg-gradient-to-t from-[#6255E7] to-[#A78BFA]"
-                                } group-hover:from-[#5144D5] group-hover:to-[#8B7CF6]`}
+                                    ? "bg-[#0B0B0C]"
+                                    : "bg-gradient-to-t from-[#0B0B0C] to-[#52525B]"
+                                } group-hover:from-[#323236] group-hover:to-[#323236]`}
                                 style={{
                                   height: `${height}%`,
                                   minHeight: item.views > 0 ? "6px" : "0",
@@ -373,7 +372,7 @@ export default function AnalyticsPage() {
                   )}
 
                   <div className="mt-6 flex items-center gap-2 border-t border-gray-100 pt-4">
-                    <span className="h-2.5 w-2.5 rounded-full bg-[#6255E7]" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#0B0B0C]" />
                     <span className="text-[11px] text-gray-400">
                       Daily CV views
                     </span>
@@ -382,8 +381,8 @@ export default function AnalyticsPage() {
               </section>
 
               {/* CV Performance Table */}
-              <section className="overflow-hidden rounded-[24px] border border-[#ECECF3] bg-white shadow-sm">
-                <div className="flex flex-col justify-between gap-3 border-b border-[#F0F0F5] p-5 sm:flex-row sm:items-center sm:p-7">
+              <section className="overflow-hidden rounded-[24px] border border-[#E4E4E7] bg-white shadow-sm">
+                <div className="flex flex-col justify-between gap-3 border-b border-[#E4E4E7] p-5 sm:flex-row sm:items-center sm:p-7">
                   <div>
                     <SectionLabel number="03">
                       DOCUMENT BREAKDOWN
@@ -393,7 +392,7 @@ export default function AnalyticsPage() {
                       <OutlineIcon>
                         <FileText size={19} strokeWidth={1.7} />
                       </OutlineIcon>
-                      <h2 className="text-lg font-bold text-[#17182B]">
+                      <h2 className="text-lg font-bold text-[#0B0B0C]">
                         CV Performance
                       </h2>
                     </div>
@@ -406,7 +405,7 @@ export default function AnalyticsPage() {
                   <button
                     type="button"
                     onClick={() => navigate("/cvs")}
-                    className="inline-flex items-center gap-2 self-start text-xs font-semibold text-[#6255E7] transition hover:gap-3 hover:text-[#5144D5]"
+                    className="inline-flex items-center gap-2 self-start text-xs font-semibold text-[#0B0B0C] transition hover:gap-3 hover:text-[#323236]"
                   >
                     View all CVs
                     <ArrowUpRight size={15} />
@@ -430,7 +429,7 @@ export default function AnalyticsPage() {
                     <button
                       type="button"
                       onClick={() => navigate("/templates")}
-                      className="mt-5 rounded-xl bg-[#6255E7] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#5144D5]"
+                      className="mt-5 rounded-xl bg-[#0B0B0C] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#323236]"
                     >
                       Explore Templates
                     </button>
@@ -439,7 +438,7 @@ export default function AnalyticsPage() {
                   <div className="overflow-x-auto">
                     <table className="w-full min-w-[680px] text-left">
                       <thead>
-                        <tr className="bg-[#FAFAFD] text-[10px] font-bold uppercase tracking-[0.14em] text-gray-400">
+                        <tr className="bg-[#F9F9F9] text-[10px] font-bold uppercase tracking-[0.14em] text-gray-400">
                           <th className="px-6 py-4">CV Name</th>
                           <th className="px-5 py-4">Status</th>
                           <th className="px-5 py-4">Views</th>
@@ -452,7 +451,7 @@ export default function AnalyticsPage() {
                         {cvs.map((cv, index) => (
                           <tr
                             key={cv.id}
-                            className="border-b border-gray-50 transition last:border-0 hover:bg-violet-50/30"
+                            className="border-b border-gray-50 transition last:border-0 hover:bg-zinc-100/30"
                           >
                             <td className="px-6 py-5">
                               <div className="flex items-center gap-3">
@@ -503,7 +502,7 @@ export default function AnalyticsPage() {
                                 onClick={() =>
                                   navigate(`/cv-builder/${cv.id}`)
                                 }
-                                className="rounded-lg border border-[#E7E5EF] px-4 py-2.5 text-xs font-bold text-[#6255E7] transition hover:border-[#6255E7] hover:bg-[#6255E7] hover:text-white"
+                                className="rounded-lg border border-[#E4E4E7] px-4 py-2.5 text-xs font-bold text-[#0B0B0C] transition hover:border-[#0B0B0C] hover:bg-[#0B0B0C] hover:text-white"
                               >
                                 Open CV
                               </button>
@@ -517,8 +516,8 @@ export default function AnalyticsPage() {
               </section>
 
               {/* Recent Activity */}
-              <section className="overflow-hidden rounded-[24px] border border-[#ECECF3] bg-white shadow-sm">
-                <div className="border-b border-[#F0F0F5] p-5 sm:p-7">
+              <section className="overflow-hidden rounded-[24px] border border-[#E4E4E7] bg-white shadow-sm">
+                <div className="border-b border-[#E4E4E7] p-5 sm:p-7">
                   <SectionLabel number="04">
                     ACCOUNT TIMELINE
                   </SectionLabel>
@@ -527,7 +526,7 @@ export default function AnalyticsPage() {
                     <OutlineIcon>
                       <Activity size={19} strokeWidth={1.7} />
                     </OutlineIcon>
-                    <h2 className="text-lg font-bold text-[#17182B]">
+                    <h2 className="text-lg font-bold text-[#0B0B0C]">
                       Recent Activity
                     </h2>
                   </div>
@@ -567,7 +566,7 @@ export default function AnalyticsPage() {
                             </p>
 
                             {index === 0 && (
-                              <span className="rounded-md border border-[#E7E5EF] px-2 py-1 text-[9px] font-bold tracking-wider text-[#6255E7]">
+                              <span className="rounded-md border border-[#E4E4E7] px-2 py-1 text-[9px] font-bold tracking-wider text-[#0B0B0C]">
                                 LATEST
                               </span>
                             )}

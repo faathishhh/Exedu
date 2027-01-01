@@ -29,7 +29,9 @@ const navigationItems = [
   },
 ];
 
-const css = `@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap');`;
+const css = `@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap');`;
+
+const media = "pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[60%] w-full object-cover object-left-bottom [mask-image:linear-gradient(transparent,#000_35%)]";
 
 export default function Sidebar() {
   const { user, logout } = useAuth();
@@ -61,34 +63,33 @@ export default function Sidebar() {
           type="button"
           onClick={closeMenu}
           aria-label="Close navigation menu"
-          className="fixed inset-x-0 bottom-0 top-[72px] z-40 bg-[#160D25]/60 backdrop-blur-sm sm:top-[82px] md:hidden"
+          className="fixed inset-x-0 bottom-0 top-[72px] z-40 bg-black/50 backdrop-blur-sm sm:top-[82px] md:hidden"
         />
       )}
 
       <aside
-        className={`fixed bottom-0 left-0 top-[72px] z-50 isolate flex w-[280px] flex-col overflow-hidden rounded-r-[28px] bg-[#21152F] font-['Sora',sans-serif] text-white shadow-[16px_0_50px_-20px_#7541ff80] transition-transform duration-300 sm:top-[82px] md:inset-y-0 md:w-[268px] md:translate-x-0 ${isMobileSidebarOpen ? "translate-x-0" : "-translate-x-full"
-          }`}
+        className={`fixed bottom-0 left-0 top-[72px] z-50 isolate flex w-[280px] flex-col overflow-hidden border-r border-black/10 bg-[#F9F9F9] font-['Manrope',sans-serif] text-[#0B0B0C] transition-transform duration-300 sm:top-[82px] md:inset-y-0 md:w-[268px] md:translate-x-0 ${isMobileSidebarOpen ? "translate-x-0" : "-translate-x-full"}`}
       >
         <video
-          className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover opacity-35 motion-reduce:hidden"
-          src="/videos/exedu-hero.mp4"
+          className={`${media} motion-reduce:hidden`}
+          src="/videos/exedu-hero.mp4?v=6"
+          poster="/videos/exedu-hero-poster.jpg"
           autoPlay
           loop
           muted
           playsInline
-          preload="metadata"
           aria-hidden="true"
         />
-        <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-[#21152F] via-[#21152F]/70 to-[#21152F]" />
+        <img src="/videos/exedu-hero-poster.jpg" alt="" className={`${media} hidden motion-reduce:block`} />
 
         {/* Brand */}
-        <div className="flex h-[92px] shrink-0 items-center justify-between gap-3 border-b border-white/10 px-6">
+        <div className="flex h-[92px] shrink-0 items-center justify-between gap-3 border-b border-black/10 px-6">
           <img src={logo} alt="EXEDU Hybrid Ai Education" className="w-[176px] max-w-full" />
           <button
             type="button"
             onClick={closeMenu}
             aria-label="Close sidebar"
-            className="rounded-full border border-white/20 p-2 text-white/70 hover:text-white md:hidden"
+            className="rounded-full border border-black/15 p-2 md:hidden"
           >
             <X size={16} />
           </button>
@@ -102,7 +103,7 @@ export default function Sidebar() {
               closeMenu();
               navigate("/templates");
             }}
-            className="group flex w-full items-center justify-center gap-3 rounded-full bg-gradient-to-r from-[#7541FF] via-[#9630FF] to-[#C11AFF] py-3.5 text-sm font-bold shadow-lg shadow-[#9630FF]/40 transition hover:-translate-y-0.5 hover:brightness-110"
+            className="group flex w-full items-center justify-center gap-3 rounded-full bg-[#0B0B0C] py-3.5 text-sm font-bold text-white shadow-lg shadow-black/25 transition hover:-translate-y-0.5"
           >
             <Plus size={18} className="transition duration-300 group-hover:rotate-90" />
             Create New CV
@@ -113,7 +114,7 @@ export default function Sidebar() {
         <nav className="flex-1 space-y-6 overflow-y-auto px-4 py-6">
           {navigationItems.map((group) => (
             <div key={group.title}>
-              <p className="mb-2 px-3 text-[11px] font-semibold text-white/45">{group.title}</p>
+              <p className="mb-2 px-3 text-[11px] font-semibold text-[#62626A]">{group.title}</p>
               <div className="space-y-1">
                 {group.items.map(({ name, path, icon: Icon }) => (
                   <NavLink
@@ -123,17 +124,14 @@ export default function Sidebar() {
                     onClick={closeMenu}
                     className={({ isActive }) =>
                       `group flex items-center gap-3 rounded-2xl px-3 py-2.5 text-[13px] font-semibold transition duration-200 ${isActive
-                        ? "bg-gradient-to-r from-[#7541FF] via-[#9630FF] to-[#C11AFF] text-white shadow-lg shadow-[#9630FF]/40"
-                        : "text-white/70 hover:translate-x-1 hover:bg-white/10 hover:text-white"
+                        ? "bg-[#0B0B0C] !text-white shadow-lg shadow-black/25"
+                        : "!text-[#2A2A2E] hover:translate-x-1 hover:bg-black/5"
                       }`
                     }
                   >
                     {({ isActive }) => (
                       <>
-                        <span
-                          className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${isActive ? "bg-gradient-to-br from-[#7541FF] to-[#C11AFF] text-white" : "bg-white/10"
-                            }`}
-                        >
+                        <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${isActive ? "bg-white text-[#0B0B0C]" : "bg-black/5"}`}>
                           <Icon size={16} />
                         </span>
                         {name}
@@ -147,21 +145,21 @@ export default function Sidebar() {
         </nav>
 
         {/* Account */}
-        <div className="m-3 shrink-0 rounded-3xl border border-white/15 bg-white/10 p-3 backdrop-blur-xl">
+        <div className="m-3 shrink-0 rounded-3xl border border-black/10 bg-white/85 p-3 backdrop-blur">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#7541FF] to-[#C11AFF] text-sm font-bold">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0B0B0C] text-sm font-bold text-white">
               {user?.full_name?.charAt(0)?.toUpperCase() || "U"}
             </div>
             <div className="min-w-0 flex-1">
               <p className="truncate text-xs font-bold">{user?.full_name || "User"}</p>
-              <p className="mt-1 truncate text-[10px] text-white/55">{user?.email || ""}</p>
+              <p className="mt-1 truncate text-[10px] text-[#62626A]">{user?.email || ""}</p>
             </div>
             <button
               type="button"
               onClick={handleLogout}
               aria-label="Log out"
               title="Log out"
-              className="rounded-xl p-2 text-white/60 transition hover:bg-red-400/15 hover:text-red-300"
+              className="rounded-xl p-2 text-[#62626A] transition hover:bg-red-50 hover:text-red-600"
             >
               <LogOut size={17} />
             </button>

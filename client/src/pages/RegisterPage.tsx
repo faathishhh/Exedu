@@ -58,8 +58,8 @@ export default function RegisterPage() {
       points={["Professional CV templates", "Easy CV customization", "Download and share your CV"]}
       note="Build your future."
     >
-      <h1 className="text-3xl font-extrabold tracking-tight">Create your account</h1>
-      <p className="mt-3 text-sm leading-6 text-[#6f6b78]">
+      <h1 className="text-3xl font-extrabold tracking-tight text-[#0B0B0C]">Create your account</h1>
+      <p className="mt-3 text-sm leading-6 text-[#5F5E5A]">
         Join EXEDU and start building your professional CV today.
       </p>
 
@@ -109,7 +109,7 @@ export default function RegisterPage() {
               name: "password",
             }}
           />
-          <p className="mt-2 text-xs text-[#939597]">Use at least 8 characters for your password.</p>
+          <p className="mt-2 text-xs text-[#76746E]">Use at least 8 characters for your password.</p>
         </div>
         <Field
           id="confirmPassword"
@@ -152,9 +152,9 @@ export default function RegisterPage() {
         </button>
       </form>
 
-      <p className="mt-6 border-t border-[#9630FF]/10 pt-5 text-center text-sm text-[#6f6b78]">
+      <p className="mt-6 border-t border-[#E7E4DD] pt-5 text-center text-sm text-[#5F5E5A]">
         Already have an account?{" "}
-        <Link to="/login" className="font-bold text-[#7541FF] hover:underline">Sign in</Link>
+        <Link to="/login" className="font-bold !text-[#806635] hover:underline">Sign in</Link>
       </p>
     </AuthShell>
   );

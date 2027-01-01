@@ -49,9 +49,8 @@ function SectionTitle({
 }) {
   return (
     <h2
-      className={`mb-3 border-b pb-2 text-sm font-bold uppercase tracking-widest ${
-        minimal ? "tracking-wide" : ""
-      }`}
+      className={`mb-3 border-b pb-2 text-sm font-bold uppercase tracking-widest ${minimal ? "tracking-wide" : ""
+        }`}
       style={{ color, borderColor: color }}
     >
       {children}
@@ -137,9 +136,8 @@ export default function CVPreview({
   const summary = profile?.bio || "";
 
   const profilePhoto = profile?.profile_photo
-    ? `${profile.profile_photo}${
-        profile.profile_photo.includes("?") ? "&" : "?"
-      }v=${encodeURIComponent(profile.updated_at)}`
+    ? `${profile.profile_photo}${profile.profile_photo.includes("?") ? "&" : "?"
+    }v=${encodeURIComponent(profile.updated_at)}`
     : "";
 
   const linkedinUrl = profile?.linkedin_url || "";
@@ -405,7 +403,7 @@ export default function CVPreview({
             ref={paperRef}
             id="exedu-cv-paper"
             data-cv-paper
-            className="absolute left-0 top-0 w-[794px] shrink-0 overflow-hidden bg-white shadow-lg"
+            className="absolute left-0 top-0 w-[794px] shrink-0 overflow-visible bg-white shadow-lg"
             style={{
               fontFamily: font,
               width: "794px",
@@ -419,11 +417,9 @@ export default function CVPreview({
           >
             {/* Header */}
             <header
-              className={`p-6 sm:p-9 ${
-                sidebarEnabled ? "border-b-4" : ""
-              } ${isAcademic ? "text-center" : ""} ${
-                isCreative ? "border-l-8" : ""
-              }`}
+              className={`p-6 sm:p-9 ${sidebarEnabled ? "border-b-4" : ""
+                } ${isAcademic ? "text-center" : ""} ${isCreative ? "border-l-8" : ""
+                }`}
               style={{
                 backgroundColor: isCreative ? `${primary}12` : "#FFFFFF",
                 borderColor: isCreative ? secondary : primary,
@@ -431,24 +427,22 @@ export default function CVPreview({
               }}
             >
               <div
-                className={`flex items-center gap-4 ${
-                  isAcademic ? "flex-col" : ""
-                }`}
+                className={`flex items-center gap-4 ${isAcademic ? "flex-col" : ""
+                  }`}
               >
                 {profilePhoto && (
                   <img
                     src={profilePhoto}
                     alt={fullName}
-                    crossOrigin="anonymous"
                     className="h-20 w-20 shrink-0 rounded-full border-2 border-gray-200 object-cover"
+                    onError={() => console.error("CV profile photo failed to load:", profilePhoto)}
                   />
                 )}
 
                 <div className={isAcademic ? "text-center" : "min-w-0"}>
                   <h1
-                    className={`break-words text-2xl font-bold sm:text-3xl ${
-                      isExecutive ? "uppercase tracking-widest" : ""
-                    } ${isAcademic ? "font-serif" : ""}`}
+                    className={`break-words text-2xl font-bold sm:text-3xl ${isExecutive ? "uppercase tracking-widest" : ""
+                      } ${isAcademic ? "font-serif" : ""}`}
                     style={{
                       color: isExecutive ? primary : "#17182B",
                     }}

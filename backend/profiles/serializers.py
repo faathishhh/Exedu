@@ -11,8 +11,8 @@ class PublicMediaImageField(serializers.ImageField):
         if not value:
             return None
 
-        # Use the public backend URL instead of localhost.
-        media_path = value.url
+        request = self.context.get("request")
+        media_url = value.url
 
         media_base_url = getattr(
             settings,
@@ -23,10 +23,13 @@ class PublicMediaImageField(serializers.ImageField):
         if media_base_url:
             return (
                 f"{media_base_url.rstrip('/')}/"
-                f"{media_path.lstrip('/')}"
+                f"{media_url.lstrip('/')}"
             )
 
-        return super().to_representation(value)
+        if request:
+            return request.build_absolute_uri(media_url)
+
+        return media_url
 
 
 class UserProfileSerializer(serializers.ModelSerializer):

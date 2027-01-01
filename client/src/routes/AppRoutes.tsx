@@ -11,8 +11,11 @@ import CVBuilderPage from "../pages/CVBuilderPage";
 import ProfilePage from "../pages/ProfilePage";
 import PublicCVPage from "../pages/PublicCVPage";
 import AnalyticsPage from "../pages/AnalyticsPage";
-import ProtectedRoute from "../components/auth/ProtectedRoute";
 import SettingsPage from "../pages/SettingsPage";
+import UserGuidePage from "../pages/UserGuidePage";
+
+import ProtectedRoute from "../components/auth/ProtectedRoute";
+
 export default function AppRoutes() {
   return (
     <Routes>
@@ -33,6 +36,9 @@ export default function AppRoutes() {
         <Route path="/profile" element={<ProfilePage />} />
         <Route path="/analytics" element={<AnalyticsPage />} />
         <Route path="/settings" element={<SettingsPage />} />
+
+        {/* User Documentation */}
+        <Route path="/user-guide" element={<UserGuidePage />} />
       </Route>
 
       {/* Fallback */}

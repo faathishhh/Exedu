@@ -33,7 +33,7 @@ export default function LoginPage() {
   return (
     <AuthShell
       linkLogo
-      title={<>Every great career deserves a <span className="text-[#d58cff]">great first impression.</span></>}
+      title={<>Every great career deserves a <span className="text-[#C8AD7F]">great first impression.</span></>}
       text="Build your professional story, showcase your strengths, and create a CV that helps you move towards your next opportunity."
       points={[
         "Create professional CVs with modern templates",
@@ -42,8 +42,8 @@ export default function LoginPage() {
       ]}
       note="Your career, your story."
     >
-      <h1 className="text-3xl font-extrabold tracking-tight">Welcome back</h1>
-      <p className="mt-3 text-sm leading-6 text-[#6f6b78]">
+      <h1 className="text-3xl font-extrabold tracking-tight text-[#0B0B0C]">Welcome back</h1>
+      <p className="mt-3 text-sm leading-6 text-[#5F5E5A]">
         Sign in to continue building your professional CV.
       </p>
 
@@ -102,9 +102,9 @@ export default function LoginPage() {
         </button>
       </form>
 
-      <div className="mt-6 border-t border-[#9630FF]/10 pt-5 text-center">
-        <p className="text-sm text-[#6f6b78]">Don't have an account?</p>
-        <Link to="/register" className="mt-2 inline-flex items-center gap-1 text-sm font-bold text-[#7541FF] hover:text-[#C11AFF]">
+      <div className="mt-6 border-t border-[#E7E4DD] pt-5 text-center">
+        <p className="text-sm text-[#5F5E5A]">Don't have an account?</p>
+        <Link to="/register" className="mt-2 inline-flex items-center gap-1 text-sm font-bold !text-[#806635] hover:!text-[#0B0B0C]">
           Create your free account
           <ArrowRight size={15} />
         </Link>

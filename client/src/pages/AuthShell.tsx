@@ -1,96 +1,28 @@
-import { useEffect, useState } from "react";
 import type { InputHTMLAttributes, ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { CheckCircle2, Eye, EyeOff, ShieldCheck } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
+import { CheckCircle2, Eye, EyeOff, type LucideIcon } from "lucide-react";
 
 import exeduLogo from "../assets/exedu-logo.png";
 
+const VIDEO = "/videos/exedu-hero-light.mp4";
+const POSTER = "/videos/exedu-hero-light-poster.jpg";
+
 export const primaryButton =
-  "group flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#7541FF] via-[#9630FF] to-[#C11AFF] py-4 text-sm font-bold text-white shadow-lg shadow-[#9630FF]/30 transition hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7541FF] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0";
+  "group flex w-full items-center justify-center gap-2 rounded-full bg-[#0B0B0C] px-6 py-4 text-sm font-bold text-white shadow-lg shadow-black/20 transition hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0B0B0C] disabled:cursor-not-allowed disabled:opacity-60";
 
+/* The .ax rules also recolor the headline accent and links coming from the Login and Register pages. */
 const css = `
-@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap');
-.au{font-family:'Sora',ui-sans-serif,system-ui,sans-serif}
-.au-in{animation:auIn .8s cubic-bezier(.2,.7,.2,1) both}
-.au-blob{animation:auDrift 12s ease-in-out infinite alternate}
-.au-float{animation:auFloat 6s ease-in-out infinite}
-@keyframes auIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-@keyframes auDrift{to{transform:translate(50px,40px) scale(1.15)}}
-@keyframes auFloat{50%{transform:translateY(-10px)}}
-@media (prefers-reduced-motion:reduce){.au *{animation:none!important;transition:none!important}}`;
-
-type ShellProps = {
-  title: ReactNode;
-  text: string;
-  points: string[];
-  note: string;
-  linkLogo?: boolean;
-  children: ReactNode;
-};
-
-export default function AuthShell({ title, text, points, note, linkLogo, children }: ShellProps) {
-  const [showVideo, setShowVideo] = useState(false);
-
-  useEffect(() => {
-    const query = window.matchMedia(
-      "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
-    );
-    const update = () => setShowVideo(query.matches);
-    update();
-    query.addEventListener("change", update);
-    return () => query.removeEventListener("change", update);
-  }, []);
-
-  const logo = (size: string) => {
-    const image = <img src={exeduLogo} alt="EXEDU Hybrid Ai Education" className={`${size} w-auto`} />;
-    return linkLogo ? <Link to="/" className="inline-block">{image}</Link> : image;
-  };
-
-  return (
-    <main className="au grid min-h-screen bg-[#F8F6FC] text-[#21152F] lg:grid-cols-2">
-      <style>{css}</style>
-
-      <section className="relative isolate hidden overflow-hidden rounded-r-[36px] bg-[#21152F] p-12 text-white lg:flex lg:flex-col lg:justify-between xl:p-16">
-        {showVideo && (
-          <video className="absolute inset-0 -z-10 h-full w-full object-cover" src="/videos/exedu-hero.mp4" autoPlay loop muted playsInline preload="metadata" aria-hidden="true" />
-        )}
-        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#120a1c] via-[#21152F]/65 to-[#21152F]/85" />
-
-        <div>{logo("h-16")}</div>
-
-        <div className="au-in my-12 max-w-lg">
-          <h2 className="text-4xl font-extrabold leading-tight tracking-tight xl:text-5xl">{title}</h2>
-          <p className="mt-6 text-sm leading-8 text-white/80">{text}</p>
-          <ul className="mt-10 space-y-3">
-            {points.map((point, i) => (
-              <li key={point} className="au-float flex w-fit items-center gap-3 rounded-full border border-white/15 bg-white/10 py-3 pl-4 pr-6 text-sm backdrop-blur-md" style={{ animationDelay: `${-i * 2}s` }}>
-                <CheckCircle2 size={18} className="shrink-0 text-[#d58cff]" />
-                {point}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="flex items-center justify-between border-t border-white/15 pt-6 text-xs text-white/70">
-          <span>© {new Date().getFullYear()} EXEDU</span>
-          <span className="flex items-center gap-2"><ShieldCheck size={15} />{note}</span>
-        </div>
-      </section>
-
-      <section className="relative flex items-center justify-center overflow-hidden px-4 py-10 sm:px-10">
-        <div className="au-blob pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#9630FF]/15 blur-3xl" />
-        <div className="au-blob pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-[#C11AFF]/10 blur-3xl" />
-        <div className="au-in relative w-full max-w-md">
-          <div className="mb-8 text-center lg:hidden">{logo("h-14")}</div>
-          <div className="rounded-[32px] border border-white bg-white/85 p-6 shadow-2xl shadow-[#9630FF]/15 backdrop-blur-xl sm:p-9">
-            {children}
-          </div>
-        </div>
-      </section>
-    </main>
-  );
-}
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Sora:wght@700;800&display=swap');
+.ax{font-family:'Manrope',ui-sans-serif,system-ui,sans-serif}
+.ax h1,.ax h2{font-family:'Sora','Manrope',sans-serif}
+.ax h2 span{display:inline-block;background:#0B0B0C;color:#fff;border-radius:14px;padding:0 12px 4px;transform:rotate(-1deg)}
+.ax .ax-card a{color:#0B0B0C!important;text-decoration:underline;text-underline-offset:4px}
+.ax-dots{background-image:radial-gradient(#0b0b0c24 1px,transparent 1.5px);background-size:22px 22px}
+.ax-in{animation:axIn .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
+.ax-spin{animation:axSpin 7s linear infinite}
+@keyframes axIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes axSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.ax *{animation:none!important;transition:none!important}}`;
 
 type FieldProps = InputHTMLAttributes<HTMLInputElement> & {
   id: string;
@@ -102,26 +34,86 @@ type FieldProps = InputHTMLAttributes<HTMLInputElement> & {
 export function Field({ id, label, icon: Icon, toggle, ...input }: FieldProps) {
   return (
     <div>
-      <label htmlFor={id} className="mb-2 block text-sm font-semibold">{label}</label>
-      <div className="group relative">
-        <Icon size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-[#939597] transition group-focus-within:text-[#7541FF]" />
+      <label htmlFor={id} className="mb-2 block text-xs font-bold text-[#0B0B0C]">{label}</label>
+      <div className="flex items-center gap-3 rounded-2xl border border-[#0B0B0C]/15 bg-white px-4 transition focus-within:border-[#0B0B0C] focus-within:ring-4 focus-within:ring-black/10">
+        <Icon size={17} className="shrink-0 text-[#0B0B0C]" />
         <input
           id={id}
+          name={id}
           required
           {...input}
-          className={`w-full rounded-2xl border border-[#9630FF]/15 bg-[#F8F6FC] py-3.5 pl-11 text-sm outline-none transition placeholder:text-[#939597] hover:border-[#9630FF]/40 focus:border-[#7541FF] focus:bg-white focus:ring-4 focus:ring-[#9630FF]/15 ${toggle ? "pr-12" : "pr-4"}`}
+          className="min-w-0 flex-1 bg-transparent py-3.5 text-sm text-[#0B0B0C] outline-none placeholder:text-[#71717A]"
         />
         {toggle && (
           <button
             type="button"
             onClick={toggle.onToggle}
             aria-label={`${toggle.visible ? "Hide" : "Show"} ${toggle.name}`}
-            className="absolute right-4 top-1/2 -translate-y-1/2 text-[#939597] transition hover:text-[#7541FF]"
+            className="shrink-0 rounded-lg p-1 text-[#5C5C63] hover:text-[#0B0B0C]"
           >
-            {toggle.visible ? <EyeOff size={18} /> : <Eye size={18} />}
+            {toggle.visible ? <EyeOff size={17} /> : <Eye size={17} />}
           </button>
         )}
       </div>
     </div>
+  );
+}
+
+type AuthShellProps = {
+  title: ReactNode;
+  text: string;
+  points: string[];
+  note: string;
+  linkLogo?: boolean;
+  children: ReactNode;
+};
+
+export default function AuthShell({ title, text, points, note, linkLogo, children }: AuthShellProps) {
+  const logo = <img src={exeduLogo} alt="EXEDU Hybrid Ai Education" className="h-10 w-auto sm:h-12" />;
+
+  return (
+    <main className="ax grid min-h-screen bg-[#F9F9F9] text-[#0B0B0C] lg:grid-cols-2">
+      <style>{css}</style>
+
+      <section className="relative isolate flex flex-col justify-between gap-10 overflow-hidden bg-[#F9F9F9] px-6 py-8 pb-32 sm:px-10 lg:p-14">
+        <video
+          className="absolute inset-x-0 bottom-0 -z-10 h-1/2 w-full object-cover object-left-bottom [mask-image:linear-gradient(transparent,#000_40%)] motion-reduce:hidden"
+          src={VIDEO}
+          poster={POSTER}
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="metadata"
+          aria-hidden="true"
+        />
+
+        <div>{linkLogo ? <Link to="/" className="inline-block">{logo}</Link> : logo}</div>
+
+        <div className="ax-in max-w-lg">
+          <h2 className="text-3xl font-extrabold leading-snug tracking-tight sm:text-[44px]">{title}</h2>
+          <p className="mt-5 text-sm leading-7 text-[#45454B]">{text}</p>
+          <ul className="mt-7 hidden space-y-3 sm:block">
+            {points.map((point) => (
+              <li key={point} className="flex items-center gap-3 text-sm font-semibold">
+                <CheckCircle2 size={16} className="shrink-0" />
+                {point}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <p className="hidden text-xs font-bold lg:block">{note}</p>
+      </section>
+
+      <section className="relative isolate flex items-center justify-center px-5 py-10 sm:px-10">
+        <div className="ax-dots absolute inset-0 -z-10" aria-hidden="true" />
+        {/* light travelling around the card, as on the home page CV */}
+        <div className="ax-in relative w-full max-w-md overflow-hidden rounded-[30px] p-[2px] shadow-2xl shadow-black/15" style={{ animationDelay: ".15s" }}>
+          <div className="ax-spin absolute -inset-1/2 bg-[conic-gradient(#e4e4e7_0_65%,#0B0B0C_82%,#e4e4e7_95%)]" aria-hidden="true" />
+          <div className="ax-card relative rounded-[28px] bg-white p-6 sm:p-9">{children}</div>
+        </div>
+      </section>
+    </main>
   );
 }

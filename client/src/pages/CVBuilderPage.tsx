@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import StudioTheme from "./StudioTheme";
+import ExeduHero from "./ExeduHero";
 
 import api from "../lib/axios";
 import { exportCVToPDF } from "../utils/exportCVToPDF";
@@ -217,20 +218,20 @@ export default function CVBuilderPage() {
 
   if (isCVLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#F7F6F2] px-5">
+      <div className="flex min-h-screen items-center justify-center bg-[#F9F9F9] px-5">
         <StudioTheme/>
-        <div className="w-full max-w-sm rounded-[28px] border border-[#EAE7DF] bg-white p-10 text-center shadow-sm">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center text-[#6255E7]">
+        <div className="w-full max-w-sm rounded-[28px] border border-[#E4E4E7] bg-white p-10 text-center shadow-sm">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center text-[#0B0B0C]">
             <LoadingMark />
           </div>
-          <p className="mt-6 text-sm font-bold text-[#17182B]">
+          <p className="mt-6 text-sm font-bold text-[#0B0B0C]">
             Preparing your workspace
           </p>
-          <p className="mt-2 text-xs text-[#8C8B96]">
+          <p className="mt-2 text-xs text-[#62626A]">
             Opening your CV...
           </p>
-          <div className="mx-auto mt-7 h-1 w-28 overflow-hidden rounded-full bg-[#EEEAFB]">
-            <div className="h-full w-1/2 animate-pulse rounded-full bg-[#6255E7]" />
+          <div className="mx-auto mt-7 h-1 w-28 overflow-hidden rounded-full bg-[#F4F4F5]">
+            <div className="h-full w-1/2 animate-pulse rounded-full bg-[#0B0B0C]" />
           </div>
         </div>
       </div>
@@ -239,24 +240,24 @@ export default function CVBuilderPage() {
 
   if (isError || !cv) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#F7F6F2] p-5">
-        <div className="w-full max-w-md rounded-[28px] border border-[#EAE7DF] bg-white p-9 text-center shadow-sm">
+      <div className="flex min-h-screen items-center justify-center bg-[#F9F9F9] p-5">
+        <div className="w-full max-w-md rounded-[28px] border border-[#E4E4E7] bg-white p-9 text-center shadow-sm">
           <EditorialMark className="mx-auto h-16 w-16 text-3xl text-[#D65C55]">
             !
           </EditorialMark>
           <p className="mt-6 text-[10px] font-black uppercase tracking-[0.2em] text-[#D65C55]">
             Workspace unavailable
           </p>
-          <h2 className="mt-2 text-2xl font-black tracking-tight text-[#17182B]">
+          <h2 className="mt-2 text-2xl font-black tracking-tight text-[#0B0B0C]">
             Unable to open this CV
           </h2>
-          <p className="mt-3 text-sm leading-6 text-[#777783]">
+          <p className="mt-3 text-sm leading-6 text-[#62626A]">
             The CV may not exist or you may not have access to it.
             Please return to your CV library.
           </p>
           <button
             onClick={() => navigate("/cvs")}
-            className="mt-7 inline-flex items-center justify-center gap-3 rounded-xl bg-[#17182B] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#6255E7]"
+            className="mt-7 inline-flex items-center justify-center gap-3 rounded-xl bg-[#0B0B0C] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#0B0B0C]"
           >
             <span aria-hidden="true">←</span>
             Back to My CVs
@@ -267,13 +268,13 @@ export default function CVBuilderPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F7F6F2] text-[#17182B]">
+    <div className="min-h-screen bg-[#F9F9F9] text-[#0B0B0C]">
       {/* Top navigation */}
-      <header className="sticky top-0 z-40 border-b border-[#EAE7DF] bg-[#F7F6F2]/95 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 border-b border-[#E4E4E7] bg-[#F9F9F9]/95 backdrop-blur-xl">
         <div className="flex h-[72px] items-center justify-between gap-3 px-4 sm:px-7 lg:px-10">
           <button
             onClick={() => navigate("/cvs")}
-            className="group flex shrink-0 items-center gap-2 rounded-xl px-2 py-2 text-sm font-bold text-[#777783] transition hover:bg-white hover:text-[#6255E7]"
+            className="group flex shrink-0 items-center gap-2 rounded-xl px-2 py-2 text-sm font-bold text-[#62626A] transition hover:bg-white hover:text-[#0B0B0C]"
           >
             <span className="text-lg transition group-hover:-translate-x-1">
               ←
@@ -282,14 +283,14 @@ export default function CVBuilderPage() {
           </button>
 
           <div className="flex min-w-0 items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center text-[13px] font-black tracking-tight text-[#6255E7]">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center text-[13px] font-black tracking-tight text-[#0B0B0C]">
               EX
             </div>
             <div className="min-w-0">
-              <p className="truncate text-sm font-black tracking-[0.16em] text-[#17182B]">
+              <p className="truncate text-sm font-black tracking-[0.16em] text-[#0B0B0C]">
                 EXEDU
               </p>
-              <p className="hidden text-[10px] font-medium tracking-wide text-[#9998A0] sm:block">
+              <p className="hidden text-[10px] font-medium tracking-wide text-[#62626A] sm:block">
                 CV BUILDER WORKSPACE
               </p>
             </div>
@@ -316,7 +317,7 @@ export default function CVBuilderPage() {
             <button
               onClick={handleDownloadPDF}
               disabled={isDownloading || isSaving || isProfileLoading}
-              className="flex items-center gap-2 rounded-xl bg-[#6255E7] px-3.5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#5144D5] disabled:cursor-not-allowed disabled:opacity-50 sm:px-4 sm:text-sm"
+              className="flex items-center gap-2 rounded-xl bg-[#0B0B0C] px-3.5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#323236] disabled:cursor-not-allowed disabled:opacity-50 sm:px-4 sm:text-sm"
             >
               {isDownloading ? <LoadingMark /> : <span>↓</span>}
               <span className="hidden sm:inline">
@@ -330,52 +331,53 @@ export default function CVBuilderPage() {
 
       <main className="mx-auto w-full max-w-[2200px] px-4 py-7 sm:px-6 lg:px-8">
         {/* Editorial page heading */}
-        <section className="mb-7 overflow-hidden rounded-[28px] border border-[#EAE7DF] bg-[#FBFAF7]">
-          <div className="grid gap-6 p-6 sm:p-8 lg:grid-cols-[1fr_auto] lg:items-end lg:p-10">
+        <section className="relative isolate mb-7 overflow-hidden rounded-[28px] border border-[#E4E4E7] bg-[#F9F9F9]">
+          <ExeduHero />
+          <div className="relative z-10 grid gap-6 p-6 sm:p-8 lg:grid-cols-[1fr_auto] lg:items-end lg:p-10">
             <div className="min-w-0">
               <div className="mb-4 flex flex-wrap items-center gap-3">
-                <span className="rounded-md bg-[#EDEAFF] px-2.5 py-1.5 text-[9px] font-black tracking-[0.18em] text-[#6255E7]">
+                <span className="rounded-md bg-[#F4F4F5] px-2.5 py-1.5 text-[9px] font-black tracking-[0.18em] text-[#0B0B0C]">
                   CV WORKSPACE
                 </span>
-                <span className="text-[11px] font-medium text-[#9998A0]">
+                <span className="text-[11px] font-medium text-[#62626A]">
                   Step-by-step CV creation
                 </span>
               </div>
 
-              <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[#A5A19A]">
+              <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[#62626A]">
                 Your career document
               </p>
-              <h1 className="max-w-3xl break-words text-3xl font-black leading-tight tracking-[-0.045em] text-[#17182B] sm:text-4xl lg:text-5xl">
+              <h1 className="max-w-3xl break-words text-3xl font-black leading-tight tracking-[-0.045em] text-[#0B0B0C] sm:text-4xl lg:text-5xl">
                 {cv.title}
-                <span className="text-[#6255E7]">.</span>
+                <span className="text-[#0B0B0C]">.</span>
               </h1>
 
-              <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#777783]">
+              <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#62626A]">
                 <span className="inline-flex items-center gap-2">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#6255E7]" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#0B0B0C]" />
                   {cv.template_details?.name || "No template selected"}
                 </span>
                 <span className="inline-flex items-center gap-2">
-                  <span className="h-1 w-5 rounded-full bg-[#D8D3F7]" />
+                  <span className="h-1 w-5 rounded-full bg-[#D4D4D8]" />
                   Edit your information
                 </span>
               </div>
             </div>
 
             <div className="grid grid-cols-2 gap-3 lg:min-w-[250px]">
-              <div className="rounded-2xl border border-[#EAE7DF] bg-white p-4">
-                <p className="text-[9px] font-black uppercase tracking-[0.16em] text-[#9998A0]">
+              <div className="rounded-2xl border border-[#E4E4E7] bg-white p-4">
+                <p className="text-[9px] font-black uppercase tracking-[0.16em] text-[#62626A]">
                   Added sections
                 </p>
-                <p className="mt-2 text-3xl font-black tracking-tight text-[#17182B]">
+                <p className="mt-2 text-3xl font-black tracking-tight text-[#0B0B0C]">
                   {String(totalSections).padStart(2, "0")}
                 </p>
-                <p className="mt-1 text-[10px] text-[#9998A0]">
+                <p className="mt-1 text-[10px] text-[#62626A]">
                   Content entries
                 </p>
               </div>
-              <div className="rounded-2xl border border-[#EAE7DF] bg-white p-4">
-                <p className="text-[9px] font-black uppercase tracking-[0.16em] text-[#9998A0]">
+              <div className="rounded-2xl border border-[#E4E4E7] bg-white p-4">
+                <p className="text-[9px] font-black uppercase tracking-[0.16em] text-[#62626A]">
                   CV status
                 </p>
                 <p
@@ -387,33 +389,33 @@ export default function CVBuilderPage() {
                 >
                   {cv.status}
                 </p>
-                <p className="mt-1 text-[10px] text-[#9998A0]">
+                <p className="mt-1 text-[10px] text-[#62626A]">
                   Current visibility
                 </p>
               </div>
             </div>
           </div>
           <div className="grid h-1 grid-cols-5">
-            <div className="bg-[#6255E7]" />
-            <div className="bg-[#8A80EA]" />
-            <div className="bg-[#B2ABEF]" />
-            <div className="bg-[#D4D0F5]" />
-            <div className="bg-[#EDEAFF]" />
+            <div className="bg-[#0B0B0C]" />
+            <div className="bg-[#52525B]" />
+            <div className="bg-[#A1A1AA]" />
+            <div className="bg-[#D4D4D8]" />
+            <div className="bg-[#F4F4F5]" />
           </div>
         </section>
 
         {/* Main workspace */}
         <div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-[200px_minmax(320px,0.85fr)_minmax(420px,1.15fr)]">
           {/* Section navigation */}
-          <aside className="h-fit rounded-[24px] border border-[#EAE7DF] bg-[#FBFAF7] p-4 xl:sticky xl:top-24">
+          <aside className="h-fit rounded-[24px] border border-[#E4E4E7] bg-[#F9F9F9] p-4 xl:sticky xl:top-24">
             <div className="mb-5 px-2">
-              <p className="text-[9px] font-black uppercase tracking-[0.2em] text-[#A5A19A]">
+              <p className="text-[9px] font-black uppercase tracking-[0.2em] text-[#62626A]">
                 Your CV / 01
               </p>
-              <h3 className="mt-2 text-base font-black tracking-tight text-[#17182B]">
+              <h3 className="mt-2 text-base font-black tracking-tight text-[#0B0B0C]">
                 Build your profile
               </h3>
-              <p className="mt-1 text-[11px] leading-5 text-[#9998A0]">
+              <p className="mt-1 text-[11px] leading-5 text-[#62626A]">
                 Complete each part of your story.
               </p>
             </div>
@@ -424,8 +426,8 @@ export default function CVBuilderPage() {
               counts={counts}
             />
 
-            <div className="mt-5 rounded-2xl border border-[#E5E0FF] bg-[#F1EFFF] p-4">
-              <div className="flex items-center gap-2 text-[#6255E7]">
+            <div className="mt-5 rounded-2xl border border-[#E4E4E7] bg-[#F4F4F5] p-4">
+              <div className="flex items-center gap-2 text-[#0B0B0C]">
                 <EditorialMark className="h-6 w-6 text-xs">
                   i
                 </EditorialMark>
@@ -433,7 +435,7 @@ export default function CVBuilderPage() {
                   Quick tip
                 </span>
               </div>
-              <p className="mt-3 text-[11px] leading-5 text-[#77738F]">
+              <p className="mt-3 text-[11px] leading-5 text-[#62626A]">
                 Use clear details and strong action words to make
                 your experience easy for recruiters to understand.
               </p>
@@ -441,21 +443,21 @@ export default function CVBuilderPage() {
           </aside>
 
           {/* Section editor */}
-          <section className="min-w-0 overflow-hidden rounded-[24px] border border-[#EAE7DF] bg-white shadow-[0_8px_30px_rgba(23,24,43,0.03)]">
-            <div className="border-b border-[#F0EEE8] px-5 py-5 sm:px-7">
+          <section className="min-w-0 overflow-hidden rounded-[24px] border border-[#E4E4E7] bg-white shadow-[0_8px_30px_rgba(0,0,0,0.03)]">
+            <div className="border-b border-[#E4E4E7] px-5 py-5 sm:px-7">
               <div className="flex items-center justify-between gap-3">
                 <div>
-                  <p className="text-[9px] font-black uppercase tracking-[0.2em] text-[#6255E7]">
+                  <p className="text-[9px] font-black uppercase tracking-[0.2em] text-[#0B0B0C]">
                     CV Editor / 02
                   </p>
-                  <h2 className="mt-2 text-xl font-black tracking-tight text-[#17182B]">
+                  <h2 className="mt-2 text-xl font-black tracking-tight text-[#0B0B0C]">
                     Add your information
                   </h2>
-                  <p className="mt-1 text-xs leading-5 text-[#9998A0]">
+                  <p className="mt-1 text-xs leading-5 text-[#62626A]">
                     Your changes are saved as you edit.
                   </p>
                 </div>
-                <EditorialMark className="h-12 w-12 text-2xl text-[#6255E7]">
+                <EditorialMark className="h-12 w-12 text-2xl text-[#0B0B0C]">
                   ✎
                 </EditorialMark>
               </div>
@@ -463,7 +465,7 @@ export default function CVBuilderPage() {
 
             <div className="p-5 sm:p-7">
               {isSaving && (
-                <div className="mb-5 flex items-center gap-3 rounded-xl border border-[#E5E0FF] bg-[#F6F4FF] px-4 py-3 text-xs font-semibold text-[#6255E7]">
+                <div className="mb-5 flex items-center gap-3 rounded-xl border border-[#E4E4E7] bg-[#F4F4F5] px-4 py-3 text-xs font-semibold text-[#0B0B0C]">
                   <LoadingMark />
                   Saving your changes...
                 </div>
@@ -530,8 +532,8 @@ export default function CVBuilderPage() {
               )}
             </div>
 
-            <div className="border-t border-[#F0EEE8] bg-[#FBFAF7] px-5 py-4 sm:px-7">
-              <div className="flex items-center gap-2 text-[10px] font-medium text-[#9998A0]">
+            <div className="border-t border-[#E4E4E7] bg-[#F9F9F9] px-5 py-4 sm:px-7">
+              <div className="flex items-center gap-2 text-[10px] font-medium text-[#62626A]">
                 <span className="font-black text-[#4B9A61]">✓</span>
                 Your information is saved to your EXEDU account.
               </div>
@@ -542,10 +544,10 @@ export default function CVBuilderPage() {
           <section className="min-w-0 w-full xl:sticky xl:top-24 xl:self-start">
             <div className="mb-3 flex items-end justify-between gap-3">
               <div>
-                <p className="text-[9px] font-black uppercase tracking-[0.2em] text-[#6255E7]">
+                <p className="text-[9px] font-black uppercase tracking-[0.2em] text-[#0B0B0C]">
                   Preview / 03
                 </p>
-                <h2 className="mt-1 text-lg font-black tracking-tight text-[#17182B]">
+                <h2 className="mt-1 text-lg font-black tracking-tight text-[#0B0B0C]">
                   Your CV design
                 </h2>
               </div>
@@ -555,7 +557,7 @@ export default function CVBuilderPage() {
               </span>
             </div>
 
-            <div className="overflow-hidden rounded-[24px] border border-[#EAE7DF] bg-white p-2 shadow-[0_8px_30px_rgba(23,24,43,0.04)] sm:p-3">
+            <div className="overflow-hidden rounded-[24px] border border-[#E4E4E7] bg-white p-2 shadow-[0_8px_30px_rgba(0,0,0,0.04)] sm:p-3">
               <CVPreview
                 cv={cv}
                 user={user}
@@ -569,7 +571,7 @@ export default function CVBuilderPage() {
             </div>
 
             {isProfileLoading && (
-              <div className="mt-3 flex items-center justify-center gap-2 text-xs text-[#9998A0]">
+              <div className="mt-3 flex items-center justify-center gap-2 text-xs text-[#62626A]">
                 <LoadingMark />
                 Loading profile information...
               </div>
@@ -581,16 +583,16 @@ export default function CVBuilderPage() {
               </p>
             )}
 
-            <div className="mt-4 rounded-2xl border border-[#EAE7DF] bg-[#FBFAF7] p-4">
+            <div className="mt-4 rounded-2xl border border-[#E4E4E7] bg-[#F9F9F9] p-4">
               <div className="flex items-start gap-3">
-                <EditorialMark className="h-9 w-9 text-xl text-[#6255E7]">
+                <EditorialMark className="h-9 w-9 text-xl text-[#0B0B0C]">
                   *
                 </EditorialMark>
                 <div>
-                  <p className="text-xs font-black text-[#17182B]">
+                  <p className="text-xs font-black text-[#0B0B0C]">
                     Make a great first impression
                   </p>
-                  <p className="mt-1 text-[11px] leading-5 text-[#9998A0]">
+                  <p className="mt-1 text-[11px] leading-5 text-[#62626A]">
                     Keep your information accurate, highlight your
                     strongest skills, and review your CV before downloading.
                   </p>
@@ -601,20 +603,20 @@ export default function CVBuilderPage() {
         </div>
 
         {/* Publishing area */}
-        <section className="mt-7 overflow-hidden rounded-[26px] border border-[#EAE7DF] bg-[#FBFAF7]">
+        <section className="mt-7 overflow-hidden rounded-[26px] border border-[#E4E4E7] bg-[#F9F9F9]">
           <div className="grid gap-6 p-5 sm:p-7 lg:grid-cols-[1fr_auto] lg:items-center">
             <div className="flex items-start gap-4">
-              <EditorialMark className="h-12 w-12 text-2xl text-[#6255E7]">
+              <EditorialMark className="h-12 w-12 text-2xl text-[#0B0B0C]">
                 ↗
               </EditorialMark>
               <div>
-                <p className="text-[9px] font-black uppercase tracking-[0.2em] text-[#6255E7]">
+                <p className="text-[9px] font-black uppercase tracking-[0.2em] text-[#0B0B0C]">
                   Share your work / 04
                 </p>
-                <h3 className="mt-1 text-lg font-black tracking-tight text-[#17182B]">
+                <h3 className="mt-1 text-lg font-black tracking-tight text-[#0B0B0C]">
                   Share your professional CV
                 </h3>
-                <p className="mt-2 max-w-xl text-xs leading-5 text-[#777783]">
+                <p className="mt-2 max-w-xl text-xs leading-5 text-[#62626A]">
                   Publish your CV to create a public link that you can
                   share with recruiters and potential employers.
                 </p>
@@ -626,7 +628,7 @@ export default function CVBuilderPage() {
                 <button
                   onClick={handlePublish}
                   disabled={isPublishing || isSaving}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#6255E7] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#5144D5] disabled:cursor-not-allowed disabled:opacity-50"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#0B0B0C] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#323236] disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {isPublishing ? <LoadingMark /> : <span>↗</span>}
                   {isPublishing ? "Publishing..." : "Publish CV"}
@@ -637,7 +639,7 @@ export default function CVBuilderPage() {
                 <button
                   onClick={handlePublish}
                   disabled={isPublishing}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#6255E7] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#5144D5] disabled:opacity-50"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#0B0B0C] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#323236] disabled:opacity-50"
                 >
                   {isPublishing ? <LoadingMark /> : <span>↗</span>}
                   Make CV Public
@@ -648,14 +650,14 @@ export default function CVBuilderPage() {
                 <div className="flex flex-wrap gap-2">
                   <button
                     onClick={handleCopyLink}
-                    className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-[#E2DDFB] bg-white px-4 py-3 text-xs font-bold text-[#6255E7] transition hover:bg-[#F1EFFF]"
+                    className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-[#E4E4E7] bg-white px-4 py-3 text-xs font-bold text-[#0B0B0C] transition hover:bg-[#F4F4F5]"
                   >
                     <span>▣</span>
                     Copy Link
                   </button>
                   <button
                     onClick={handleOpenPublicCV}
-                    className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#17182B] px-4 py-3 text-xs font-bold text-white transition hover:bg-[#6255E7]"
+                    className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#0B0B0C] px-4 py-3 text-xs font-bold text-white transition hover:bg-[#0B0B0C]"
                   >
                     <span>↗</span>
                     View CV
@@ -712,11 +714,11 @@ export default function CVBuilderPage() {
         </section>
 
         <footer className="py-8 text-center">
-          <p className="text-[10px] font-medium tracking-wide text-[#A5A19A]">
+          <p className="text-[10px] font-medium tracking-wide text-[#62626A]">
             MADE FOR YOUR NEXT OPPORTUNITY
           </p>
-          <p className="mt-1 text-xs text-[#777783]">
-            <span className="font-black tracking-[0.14em] text-[#17182B]">
+          <p className="mt-1 text-xs text-[#62626A]">
+            <span className="font-black tracking-[0.14em] text-[#0B0B0C]">
               EXEDU
             </span>
             {" "}· Build your career story.

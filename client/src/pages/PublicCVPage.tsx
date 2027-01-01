@@ -1,11 +1,13 @@
+
 import { useState } from "react";
 import { useParams } from "react-router-dom";
 import StudioTheme from "./StudioTheme";
+import ExeduHero from "./ExeduHero";
+
 import {
   LoaderCircle,
   FileX,
   Download,
-  FileText,
   ShieldCheck,
   AlertCircle,
 } from "lucide-react";
@@ -14,6 +16,8 @@ import { usePublicCV } from "../features/public-cv/hooks/usePublicCV";
 import { exportCVToPDF } from "../utils/exportCVToPDF";
 
 import CVPreview from "../features/cvs/components/CVPreview";
+
+import exeduLogo from "../assets/exedu-logo.png";
 
 import type { CV } from "../features/cvs/types/cv.types";
 import type {
@@ -61,11 +65,11 @@ export default function PublicCVPage() {
   // Loading state
   if (isLoading) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-[#F7F8FC]">
-        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white shadow-lg shadow-violet-100">
+      <div className="flex min-h-screen flex-col items-center justify-center bg-[#F9F9F9]">
+        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white shadow-lg shadow-zinc-100">
           <LoaderCircle
             size={30}
-            className="animate-spin text-[#6255E7]"
+            className="animate-spin text-[#0B0B0C]"
           />
         </div>
 
@@ -79,13 +83,14 @@ export default function PublicCVPage() {
   // Error state
   if (isError || !cv) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-[#F7F8FC] px-5 text-center">
+      <div className="flex min-h-screen flex-col items-center justify-center bg-[#F9F9F9] px-5 text-center">
         <StudioTheme />
+
         <div className="flex h-20 w-20 items-center justify-center rounded-3xl bg-white text-gray-400 shadow-lg shadow-gray-100">
           <FileX size={36} />
         </div>
 
-        <h1 className="mt-6 text-2xl font-bold text-[#17182B]">
+        <h1 className="mt-6 text-2xl font-bold text-[#0B0B0C]">
           CV Not Available
         </h1>
 
@@ -146,25 +151,34 @@ export default function PublicCVPage() {
         description: cv.template_details.description || "",
         category:
           cv.template_details.design_config?.layout || "modern",
+
         preview_image: null,
+
         design_config: {
           layout:
             cv.template_details.design_config?.layout || "modern",
+
           colors: {
             primary:
               cv.template_details.design_config?.colors?.primary ||
               "#6255E7",
+
             secondary:
               cv.template_details.design_config?.colors?.secondary ||
               "#A78BFA",
           },
+
           font:
             cv.template_details.design_config?.font || "Inter",
+
           columns:
             cv.template_details.design_config?.columns || 2,
+
+          // Preserve the selected template's actual sidebar setting.
           sidebar:
-            cv.template_details.design_config?.sidebar ?? true,
+            cv.template_details.design_config?.sidebar ?? false,
         },
+
         is_premium: false,
         is_active: true,
       }
@@ -174,15 +188,19 @@ export default function PublicCVPage() {
   const previewCV: CV = {
     id: cv.id,
     title: cv.title,
+
     professional_title:
       cv.professional_title ||
       profileData?.professional_title ||
       "",
+
     slug: cv.slug,
     status: "published",
     is_public: true,
+
     template: previewTemplate?.id ?? null,
     template_details: previewTemplate,
+
     created_at: "",
     updated_at: "",
   };
@@ -289,35 +307,31 @@ export default function PublicCVPage() {
     }));
 
   return (
-    <main className="min-h-screen bg-[#F7F8FC]">
+    <main className="min-h-screen bg-[#F9F9F9]">
+      {/* Public page header */}
 
       {/* Public page header */}
-      <header className="border-b border-gray-200 bg-white">
-        <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
+      <header className="border-b border-gray-100 bg-white">
+        <div className="mx-auto flex max-w-[1200px] items-center justify-between px-5 py-4 sm:px-8">
 
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-50 text-[#6255E7]">
-              <FileText size={21} />
-            </div>
-
-            <div>
-              <h1 className="text-lg font-bold tracking-tight text-[#17182B]">
-                EXEDU
-              </h1>
-
-              <p className="text-[11px] text-gray-400">
-                Professional CV
-              </p>
-            </div>
+          {/* EXEDU Logo */}
+          <div className="flex items-center">
+            <img
+              src={exeduLogo}
+              alt="EXEDU Logo"
+              className="h-6 w-auto object-contain sm:h-8"
+            />
           </div>
 
-          <div className="flex items-center gap-2 rounded-full border border-emerald-100 bg-emerald-50 px-3 py-2">
+          {/* Public status */}
+          <div className="flex items-center gap-2">
             <span className="h-2 w-2 rounded-full bg-emerald-500" />
 
-            <span className="text-xs font-semibold text-emerald-700">
+            <span className="text-sm font-medium tracking-wide text-gray-500">
               Public CV
             </span>
           </div>
+
         </div>
       </header>
 
@@ -325,15 +339,17 @@ export default function PublicCVPage() {
       <div className="mx-auto max-w-[1200px] px-3 py-6 sm:px-6 sm:py-9 lg:px-8">
 
         {/* Page actions */}
-        <section className="mb-6 flex flex-col justify-between gap-5 rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:p-6">
+        <section className="relative isolate mb-6 flex flex-col justify-between gap-5 overflow-hidden rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:p-6">
 
-          <div>
-            <div className="flex items-center gap-2 text-xs font-semibold tracking-wider text-[#6255E7]">
+          <ExeduHero />
+
+          <div className="relative">
+            <div className="flex items-center gap-2 text-xs font-semibold tracking-wider text-[#0B0B0C]">
               <ShieldCheck size={15} />
               VERIFIED PUBLIC PROFILE
             </div>
 
-            <h2 className="mt-2 text-xl font-bold text-[#17182B] sm:text-2xl">
+            <h2 className="mt-2 text-xl font-bold text-[#0B0B0C] sm:text-2xl">
               {displayName}
             </h2>
 
@@ -348,7 +364,7 @@ export default function PublicCVPage() {
             type="button"
             onClick={handleDownloadPDF}
             disabled={isDownloading}
-            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#6255E7] px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-violet-200/50 transition hover:-translate-y-0.5 hover:bg-[#5144D5] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
+            className="relative inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#0B0B0C] px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-zinc-200/50 transition hover:-translate-y-0.5 hover:bg-[#323236] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
           >
             {isDownloading ? (
               <LoaderCircle
@@ -371,7 +387,10 @@ export default function PublicCVPage() {
             role="alert"
             className="mb-6 flex items-start gap-3 rounded-xl border border-red-100 bg-red-50 p-4 text-sm text-red-600"
           >
-            <AlertCircle size={18} className="mt-0.5 shrink-0" />
+            <AlertCircle
+              size={18}
+              className="mt-0.5 shrink-0"
+            />
 
             <p>{downloadError}</p>
           </div>
@@ -396,9 +415,13 @@ export default function PublicCVPage() {
         {/* Footer */}
         <footer className="mt-8 border-t border-gray-200 py-6 text-center">
           <div className="flex items-center justify-center gap-2">
-            <FileText size={15} className="text-[#6255E7]" />
+            <img
+              src={exeduLogo}
+              alt="EXEDU Logo"
+              className="h-6 w-6 object-contain"
+            />
 
-            <span className="text-sm font-bold text-[#17182B]">
+            <span className="text-sm font-bold text-[#0B0B0C]">
               EXEDU
             </span>
           </div>

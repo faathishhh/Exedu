@@ -1,68 +1,47 @@
-
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap");
 @import "tailwindcss";
 
-/* =========================================
-   EXEDU — BRAND DESIGN SYSTEM
-   Violet • Purple • Magenta
-========================================= */
+/* EXEDU brand system: ink, ivory, gold.
+   Variable and class names are unchanged so existing pages keep working. */
 
 :root {
-  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  font-family: "Manrope", "Segoe UI", system-ui, sans-serif;
 
-  /* Brand colours */
-  --brand-violet: #7541ff;
-  --brand-purple: #9630ff;
-  --brand-magenta: #c11aff;
+  --brand-violet: #806635;
+  --brand-purple: #6e572e;
+  --brand-magenta: #8c6f3a;
+  --brand-gradient: linear-gradient(110deg, #6e572e 0%, #806635 52%, #8c6f3a 100%);
+  --brand-gradient-soft: linear-gradient(135deg, #f3eee2 0%, #f7f2e8 100%);
 
-  --brand-gradient: linear-gradient(
-    110deg,
-    #7541ff 0%,
-    #9630ff 52%,
-    #c11aff 100%
-  );
-
-  --brand-gradient-soft: linear-gradient(
-    135deg,
-    #f0e9ff 0%,
-    #f9eaff 100%
-  );
-
-  /* Backgrounds */
-  --background: #f8f6fc;
+  --background: #f7f6f2;
   --surface: #ffffff;
-  --surface-soft: #f5f1fc;
-  --surface-lavender: #eee7ff;
-  --surface-pink: #fceafb;
+  --surface-soft: #f2f0ea;
+  --surface-lavender: #eee8da;
+  --surface-pink: #f7f0e1;
 
-  /* Text */
-  --foreground: #21152f;
-  --text-primary: #292039;
-  --text-secondary: #777087;
-  --text-muted: #a29bad;
+  --foreground: #0b0b0c;
+  --text-primary: #1c1c1f;
+  --text-secondary: #5f5e5a;
+  --text-muted: #76746e;
 
-  /* Borders */
-  --border: #eae4f2;
-  --border-strong: #dcd0ef;
+  --border: #e7e4dd;
+  --border-strong: #d6d0c2;
 
-  /* Status */
   --success: #159b72;
   --warning: #d58b25;
   --danger: #df526b;
   --info: #6379ed;
 
-  /* Sidebar */
-  --sidebar-background: #21152f;
-  --sidebar-surface: #2b1b3d;
-  --sidebar-text: #e8dff4;
-  --sidebar-muted: #a99bb9;
+  --sidebar-background: #0b0b0c;
+  --sidebar-surface: #1c1c1f;
+  --sidebar-text: #f1ede4;
+  --sidebar-muted: #a8a396;
 
-  /* Shadows */
-  --shadow-soft: 0 4px 18px rgba(42, 22, 69, 0.045);
-  --shadow-card: 0 10px 35px rgba(54, 28, 88, 0.065);
-  --shadow-hover: 0 18px 45px rgba(94, 49, 160, 0.13);
-  --shadow-brand: 0 8px 24px rgba(117, 65, 255, 0.24);
+  --shadow-soft: 0 4px 18px rgba(11, 11, 12, 0.045);
+  --shadow-card: 0 10px 35px rgba(11, 11, 12, 0.065);
+  --shadow-hover: 0 18px 45px rgba(11, 11, 12, 0.12);
+  --shadow-brand: 0 8px 24px rgba(128, 102, 53, 0.26);
 
-  /* Radius */
   --radius-sm: 10px;
   --radius-md: 16px;
   --radius-lg: 22px;
@@ -71,249 +50,104 @@
 
   color: var(--foreground);
   background: var(--background);
-
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* =========================================
-   GLOBAL RESET
-========================================= */
-
-* {
-  box-sizing: border-box;
+/* Element styles live in the base layer so Tailwind classes can override them */
+@layer base {
+  * { box-sizing: border-box; scrollbar-width: thin; scrollbar-color: #cfc5ad transparent; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    color: var(--foreground);
+    background: var(--background);
+    font-family: "Manrope", "Segoe UI", system-ui, sans-serif;
+  }
+  button, input, textarea, select { font: inherit; }
+  button { cursor: pointer; }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; }
+  input, textarea, select { color: var(--text-primary); }
+  input::placeholder, textarea::placeholder { color: #8d8a82; }
+  input:focus, textarea:focus, select:focus { outline: none; }
+  button:focus-visible, a:focus-visible {
+    outline: 3px solid rgba(128, 102, 53, 0.55);
+    outline-offset: 3px;
+  }
 }
 
-html {
-  scroll-behavior: smooth;
-}
+::selection { color: #0b0b0c; background: #e7d9bd; }
 
-body {
-  margin: 0;
-  min-width: 320px;
-  min-height: 100vh;
+*::-webkit-scrollbar { width: 7px; height: 7px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb { background: #cfc5ad; border-radius: 20px; }
+*::-webkit-scrollbar-thumb:hover { background: #a8966d; }
 
-  color: var(--foreground);
-  background: var(--background);
-
-  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
-}
-
-button,
-input,
-textarea,
-select {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-img {
-  max-width: 100%;
-}
-
-::selection {
-  color: #ffffff;
-  background: #9630ff;
-}
-
-/* =========================================
-   SCROLLBAR
-========================================= */
-
-* {
-  scrollbar-width: thin;
-  scrollbar-color: #d5c5ee transparent;
-}
-
-*::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
-}
-
-*::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-*::-webkit-scrollbar-thumb {
-  background: #d5c5ee;
-  border-radius: 20px;
-}
-
-*::-webkit-scrollbar-thumb:hover {
-  background: #a98be0;
-}
-
-/* =========================================
-   BRAND GRADIENT UTILITIES
-========================================= */
-
-.exedu-gradient {
-  background: var(--brand-gradient);
-}
-
+/* Gradient utilities */
+.exedu-gradient { background: var(--brand-gradient); }
 .exedu-gradient-text {
   background: var(--brand-gradient);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
+.exedu-gradient-soft { background: var(--brand-gradient-soft); }
+.exedu-glow { box-shadow: var(--shadow-brand); }
 
-.exedu-gradient-soft {
-  background: var(--brand-gradient-soft);
-}
-
-.exedu-glow {
-  box-shadow: var(--shadow-brand);
-}
-
-/* =========================================
-   BUTTON SYSTEM
-========================================= */
-
+/* Buttons */
 .exedu-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 9px;
-
   min-height: 44px;
   padding: 11px 21px;
-
   border: 1px solid transparent;
   border-radius: 13px;
-
   font-size: 13px;
   font-weight: 650;
   letter-spacing: -0.01em;
-
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease,
-    background 0.25s ease,
-    border-color 0.25s ease;
-
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
   cursor: pointer;
 }
+.exedu-btn:hover { transform: translateY(-2px); }
+.exedu-btn:active { transform: translateY(0) scale(0.98); }
+.exedu-btn-primary { color: #ffffff; background: var(--brand-gradient); box-shadow: 0 5px 16px rgba(128, 102, 53, 0.22); }
+.exedu-btn-primary:hover { box-shadow: var(--shadow-brand); }
+.exedu-btn-secondary { color: #6e572e; background: #f3eee2; border-color: #e5dcc5; }
+.exedu-btn-secondary:hover { background: #ebe3d0; }
+.exedu-btn-outline { color: var(--brand-violet); background: transparent; border-color: var(--border-strong); }
+.exedu-btn-outline:hover { background: #f5f1e7; border-color: var(--brand-violet); }
+.exedu-btn-dark { color: #ffffff; background: #0b0b0c; }
+.exedu-btn-dark:hover { background: #2a2926; }
+.exedu-btn-pill { border-radius: var(--radius-pill); }
+.exedu-btn-soft-pink { color: #6e572e; background: #f7f0e1; border-radius: var(--radius-pill); }
 
-.exedu-btn:hover {
-  transform: translateY(-2px);
-}
-
-.exedu-btn:active {
-  transform: translateY(0) scale(0.98);
-}
-
-.exedu-btn-primary {
-  color: #ffffff;
-  background: var(--brand-gradient);
-  box-shadow: 0 5px 16px rgba(117, 65, 255, 0.2);
-}
-
-.exedu-btn-primary:hover {
-  box-shadow: var(--shadow-brand);
-}
-
-.exedu-btn-secondary {
-  color: var(--brand-violet);
-  background: #f0eaff;
-  border-color: #e5d8ff;
-}
-
-.exedu-btn-secondary:hover {
-  background: #e8ddff;
-}
-
-.exedu-btn-outline {
-  color: var(--brand-violet);
-  background: transparent;
-  border-color: var(--border-strong);
-}
-
-.exedu-btn-outline:hover {
-  background: #f5f0ff;
-  border-color: var(--brand-violet);
-}
-
-.exedu-btn-dark {
-  color: #ffffff;
-  background: #21152f;
-}
-
-.exedu-btn-dark:hover {
-  background: #38204e;
-}
-
-.exedu-btn-pill {
-  border-radius: var(--radius-pill);
-}
-
-.exedu-btn-soft-pink {
-  color: #b326a9;
-  background: #fceafb;
-  border-radius: var(--radius-pill);
-}
-
-/* =========================================
-   CARD SYSTEM
-========================================= */
-
+/* Cards */
 .exedu-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-soft);
-
-  transition:
-    transform 0.28s ease,
-    box-shadow 0.28s ease,
-    border-color 0.28s ease;
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
 }
-
-.exedu-card-hover:hover {
-  transform: translateY(-4px);
-  border-color: #d8c5ff;
-  box-shadow: var(--shadow-hover);
-}
-
-.exedu-card-lavender {
-  background: var(--surface-soft);
-  border: 1px solid #e9dfff;
-  border-radius: var(--radius-lg);
-}
-
-.exedu-card-pink {
-  background: linear-gradient(135deg, #fff7ff, #fceafb);
-  border: 1px solid #f5dcf2;
-  border-radius: var(--radius-lg);
-}
-
+.exedu-card-hover:hover { transform: translateY(-4px); border-color: #c8ad7f; box-shadow: var(--shadow-hover); }
+.exedu-card-lavender { background: var(--surface-soft); border: 1px solid #e7e1d2; border-radius: var(--radius-lg); }
+.exedu-card-pink { background: linear-gradient(135deg, #fdfbf6, #f7f0e1); border: 1px solid #eadfc6; border-radius: var(--radius-lg); }
 .exedu-card-dark {
   color: #ffffff;
-  background: linear-gradient(145deg, #21152f, #39204f);
-  border: 1px solid #49325f;
+  background: linear-gradient(145deg, #0b0b0c, #2a2926);
+  border: 1px solid #3d3930;
   border-radius: var(--radius-xl);
 }
 
-/* =========================================
-   EDITORIAL / BENTO COMPONENTS
-========================================= */
-
-.exedu-bento {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 18px;
-}
-
+/* Editorial and bento */
+.exedu-bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px; }
 .exedu-section-label {
   color: var(--brand-violet);
   font-size: 10px;
@@ -321,161 +155,60 @@ img {
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
-
 .exedu-display-title {
   color: var(--text-primary);
   font-size: clamp(27px, 3vw, 42px);
   font-weight: 800;
   line-height: 1.12;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.04em;
 }
+.exedu-muted { color: var(--text-secondary); }
+.exedu-divider { height: 1px; width: 100%; background: var(--border); }
 
-.exedu-muted {
-  color: var(--text-secondary);
-}
-
-.exedu-divider {
-  height: 1px;
-  width: 100%;
-  background: var(--border);
-}
-
-/* =========================================
-   FORM ELEMENTS
-========================================= */
-
-input,
-textarea,
-select {
-  color: var(--text-primary);
-}
-
-input::placeholder,
-textarea::placeholder {
-  color: #aaa3b7;
-}
-
-input:focus,
-textarea:focus,
-select:focus {
-  outline: none;
-}
-
+/* Forms */
 .exedu-input {
   width: 100%;
   min-height: 46px;
   padding: 11px 15px;
-
   color: var(--text-primary);
   background: #ffffff;
-
   border: 1px solid var(--border);
   border-radius: 12px;
-
-  transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
+.exedu-input:focus { border-color: var(--brand-violet); box-shadow: 0 0 0 4px rgba(128, 102, 53, 0.12); }
 
-.exedu-input:focus {
-  border-color: var(--brand-violet);
-  box-shadow: 0 0 0 4px rgba(117, 65, 255, 0.09);
-}
-
-/* =========================================
-   BADGES / STATUS
-========================================= */
-
+/* Badges */
 .exedu-badge {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-
   padding: 6px 11px;
   border-radius: var(--radius-pill);
-
   font-size: 10px;
   font-weight: 750;
   letter-spacing: 0.04em;
 }
+.exedu-badge-purple { color: #6e572e; background: #eee8da; }
+.exedu-badge-pink { color: #6e572e; background: #f7f0e1; }
+.exedu-badge-success { color: #12805e; background: #e5f7ef; }
+.exedu-badge-warning { color: #a86b15; background: #fff3dc; }
 
-.exedu-badge-purple {
-  color: #7541ff;
-  background: #eee7ff;
-}
-
-.exedu-badge-pink {
-  color: #b326a9;
-  background: #fceafb;
-}
-
-.exedu-badge-success {
-  color: #12805e;
-  background: #e5f7ef;
-}
-
-.exedu-badge-warning {
-  color: #a86b15;
-  background: #fff3dc;
-}
-
-/* =========================================
-   INTERACTIONS
-========================================= */
-
-.exedu-transition {
-  transition: all 0.25s ease;
-}
-
-.exedu-hover-lift:hover {
-  transform: translateY(-3px);
-}
-
-.exedu-hover-glow:hover {
-  box-shadow: 0 10px 30px rgba(117, 65, 255, 0.15);
-}
-
-button:focus-visible,
-a:focus-visible {
-  outline: 3px solid rgba(117, 65, 255, 0.45);
-  outline-offset: 3px;
-}
-
-/* =========================================
-   RESPONSIVE
-========================================= */
+/* Interactions */
+.exedu-transition { transition: all 0.25s ease; }
+.exedu-hover-lift:hover { transform: translateY(-3px); }
+.exedu-hover-glow:hover { box-shadow: 0 10px 30px rgba(128, 102, 53, 0.18); }
 
 @media (max-width: 768px) {
-  .exedu-bento {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 12px;
-  }
-
-  .exedu-display-title {
-    font-size: 29px;
-  }
-
-  .exedu-btn {
-    min-height: 42px;
-    padding: 10px 16px;
-  }
+  .exedu-bento { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+  .exedu-display-title { font-size: 29px; }
+  .exedu-btn { min-height: 42px; padding: 10px 16px; }
 }
-
 @media (max-width: 480px) {
-  .exedu-bento {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
+  .exedu-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 }
-
-/* =========================================
-   ACCESSIBILITY
-========================================= */
-
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  *, *::before, *::after {
     scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
