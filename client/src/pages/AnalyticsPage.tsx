@@ -117,7 +117,7 @@ export default function AnalyticsPage() {
 
           {/* Editorial Hero */}
           <section className="relative isolate overflow-hidden rounded-[28px] border border-black/10 bg-[#F9F9F9] p-6 text-[#0B0B0C] sm:p-9 lg:p-10">
-             <ExeduHero />
+            <ExeduHero />
             <div className="pointer-events-none absolute -right-16 -top-24 -z-10 h-80 w-80 rounded-full border-[45px] border-black/15" />
             <div className="pointer-events-none absolute right-8 top-4 -z-10 hidden text-[180px] font-black leading-none text-[#45454B] lg:block">
               A
@@ -345,11 +345,10 @@ export default function AnalyticsPage() {
 
                             <div className="flex h-[165px] w-full items-end justify-center">
                               <div
-                                className={`w-full max-w-12 rounded-t-xl transition-all duration-500 ${
-                                  index === dailyViews.length - 1
+                                className={`w-full max-w-12 rounded-t-xl transition-all duration-500 ${index === dailyViews.length - 1
                                     ? "bg-[#0B0B0C]"
                                     : "bg-gradient-to-t from-[#0B0B0C] to-[#52525B]"
-                                } group-hover:from-[#323236] group-hover:to-[#323236]`}
+                                  } group-hover:from-[#323236] group-hover:to-[#323236]`}
                                 style={{
                                   height: `${height}%`,
                                   minHeight: item.views > 0 ? "6px" : "0",
@@ -448,7 +447,7 @@ export default function AnalyticsPage() {
                       </thead>
 
                       <tbody>
-                        {cvs.map((cv, index) => (
+                        {cvs.map((cv) => (
                           <tr
                             key={cv.id}
                             className="border-b border-gray-50 transition last:border-0 hover:bg-zinc-100/30"
@@ -474,11 +473,10 @@ export default function AnalyticsPage() {
 
                             <td className="px-5 py-5">
                               <span
-                                className={`inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[10px] font-bold capitalize ${
-                                  cv.status === "published"
+                                className={`inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[10px] font-bold capitalize ${cv.status === "published"
                                     ? "bg-emerald-50 text-emerald-700"
                                     : "bg-amber-50 text-amber-700"
-                                }`}
+                                  }`}
                               >
                                 <span className="h-1.5 w-1.5 rounded-full bg-current" />
                                 {cv.status}

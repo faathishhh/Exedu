@@ -68,7 +68,7 @@ export default function Sidebar() {
       )}
 
       <aside
-        className={`fixed bottom-0 left-0 top-[72px] z-50 isolate flex w-[280px] flex-col overflow-hidden border-r border-black/10 bg-[#F9F9F9] font-['Manrope',sans-serif] text-[#0B0B0C] transition-transform duration-300 sm:top-[82px] md:inset-y-0 md:w-[268px] md:translate-x-0 ${isMobileSidebarOpen ? "translate-x-0" : "-translate-x-full"}`}
+        className={`fixed bottom-0 left-0 top-[72px] z-50 isolate flex w-[280px] flex-col overflow-hidden border-r border-[#E4E4E7] bg-[#F9F9F9] font-['Manrope',sans-serif] text-[#0B0B0C] transition-transform duration-300 sm:top-[82px] md:inset-y-0 md:w-[268px] md:translate-x-0 ${isMobileSidebarOpen ? "translate-x-0" : "-translate-x-full"}`}
       >
         <video
           className={`${media} motion-reduce:hidden`}
@@ -83,39 +83,51 @@ export default function Sidebar() {
         <img src="/videos/exedu-hero-poster.jpg" alt="" className={`${media} hidden motion-reduce:block`} />
 
         {/* Brand */}
-        <div className="flex h-[92px] shrink-0 items-center justify-between gap-3 border-b border-black/10 px-6">
-          <img src={logo} alt="EXEDU Hybrid Ai Education" className="w-[176px] max-w-full" />
+        <div className="flex h-[92px] shrink-0 items-center justify-between gap-3 px-6">
+          <img src={logo} alt="EXEDU Hybrid Ai Education" className="w-[140px] max-w-full" />
           <button
             type="button"
             onClick={closeMenu}
             aria-label="Close sidebar"
-            className="rounded-full border border-black/15 p-2 md:hidden"
+            className="rounded-xl border border-[#E4E4E7] bg-white p-1.5 md:hidden"
           >
             <X size={16} />
           </button>
         </div>
 
-        {/* Create CV */}
-        <div className="px-4 pt-5">
+        {/* Create CV: a blank page with a folded corner */}
+        <div className="px-5 pt-1">
           <button
             type="button"
             onClick={() => {
               closeMenu();
               navigate("/templates");
             }}
-            className="group flex w-full items-center justify-center gap-3 rounded-full bg-[#0B0B0C] py-3.5 text-sm font-bold text-white shadow-lg shadow-black/25 transition hover:-translate-y-0.5"
+            className="group relative flex w-full items-center gap-3 overflow-hidden rounded-2xl border border-[#E4E4E7] bg-white p-2.5 text-left shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
           >
-            <Plus size={18} className="transition duration-300 group-hover:rotate-90" />
-            Create New CV
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#0B0B0C] text-white">
+              <Plus size={18} className="transition duration-300 group-hover:rotate-180" />
+            </span>
+            <span>
+              <span className="block text-[13px] font-bold">Create New CV</span>
+              <span className="block text-[11px] text-[#62626A]">Start from a template</span>
+            </span>
+            <span
+              aria-hidden="true"
+              className="absolute right-0 top-0 h-4 w-4 rounded-bl-lg bg-[#E4E4E7] transition-all group-hover:h-6 group-hover:w-6"
+            />
           </button>
         </div>
 
-        {/* Navigation */}
-        <nav className="flex-1 space-y-6 overflow-y-auto px-4 py-6">
+        {/* Navigation: folder tabs pulled out from the left edge */}
+        <nav className="flex-1 space-y-5 overflow-y-auto py-6 pr-4">
           {navigationItems.map((group) => (
             <div key={group.title}>
-              <p className="mb-2 px-3 text-[11px] font-semibold text-[#62626A]">{group.title}</p>
-              <div className="space-y-1">
+              <p className="mb-2 flex items-center gap-2 pl-5 text-[11px] font-bold text-[#62626A]">
+                {group.title}
+
+              </p>
+              <div className="space-y-1.5">
                 {group.items.map(({ name, path, icon: Icon }) => (
                   <NavLink
                     key={path}
@@ -123,18 +135,20 @@ export default function Sidebar() {
                     end={path === "/dashboard"}
                     onClick={closeMenu}
                     className={({ isActive }) =>
-                      `group flex items-center gap-3 rounded-2xl px-3 py-2.5 text-[13px] font-semibold transition duration-200 ${isActive
-                        ? "bg-[#0B0B0C] !text-white shadow-lg shadow-black/25"
-                        : "!text-[#2A2A2E] hover:translate-x-1 hover:bg-black/5"
+                      `group flex min-h-[42px] items-center gap-3 rounded-r-full py-1.5 pl-5 pr-1.5 text-[13px] font-semibold transition-all duration-300 ${isActive
+                        ? "bg-[#E4E4E7]/80 !text-[#0B0B0C]"
+                        : "mr-6 !text-[#2A2A2E] hover:mr-2 hover:bg-black/5"
                       }`
                     }
                   >
                     {({ isActive }) => (
                       <>
-                        <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${isActive ? "bg-white text-[#0B0B0C]" : "bg-black/5"}`}>
-                          <Icon size={16} />
-                        </span>
-                        {name}
+                        <Icon size={18} className="shrink-0 transition-transform group-hover:-rotate-12" />
+                        <span className="flex-1">{name}</span>
+                        <span
+                          aria-hidden="true"
+                          className={`mr-3 h-2 w-2 rounded-full ${isActive ? "bg-[#0B0B0C]" : "bg-transparent"}`}
+                        />
                       </>
                     )}
                   </NavLink>
@@ -145,9 +159,9 @@ export default function Sidebar() {
         </nav>
 
         {/* Account */}
-        <div className="m-3 shrink-0 rounded-3xl border border-black/10 bg-white/85 p-3 backdrop-blur">
+        <div className="m-3 shrink-0 rounded-2xl bg-white/80 p-2.5 shadow-sm backdrop-blur">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0B0B0C] text-sm font-bold text-white">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#E4E4E7] text-sm font-bold">
               {user?.full_name?.charAt(0)?.toUpperCase() || "U"}
             </div>
             <div className="min-w-0 flex-1">
@@ -161,7 +175,7 @@ export default function Sidebar() {
               title="Log out"
               className="rounded-xl p-2 text-[#62626A] transition hover:bg-red-50 hover:text-red-600"
             >
-              <LogOut size={17} />
+              <LogOut size={16} />
             </button>
           </div>
         </div>

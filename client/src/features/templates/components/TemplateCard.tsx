@@ -125,9 +125,15 @@ export default function TemplateCard({
           )}
         </div>
 
-        <div className="absolute bottom-4 right-4 flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#6255E7] opacity-0 shadow-md transition group-hover:opacity-100">
-          <ArrowUpRight size={18} />
-        </div>
+        <button
+          type="button"
+          onClick={() => onSelect(template)}
+          aria-label={`Choose ${template.name} template`}
+          title="Choose this template"
+          className="absolute bottom-4 right-4 flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-[#0B0B0C] bg-[#D4D4D8] text-[#0B0B0C] opacity-0 shadow-[2px_2px_0_#0B0B0C] transition-all hover:rotate-45 hover:bg-[#0B0B0C] hover:text-white focus-visible:opacity-100 group-hover:opacity-100 [@media(hover:none)]:opacity-100"
+        >
+          <ArrowUpRight size={19} />
+        </button>
       </div>
 
       {/* Information */}
@@ -176,11 +182,15 @@ export default function TemplateCard({
 
         {/* Action */}
         <button
+          type="button"
           onClick={() => onSelect(template)}
-          className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-[#F0EEFF] py-3 text-xs font-semibold text-[#6255E7] transition hover:bg-[#6255E7] hover:text-white"
+          className="group/btn mt-5 flex w-full items-center justify-between rounded-2xl border border-[#0B0B0C] bg-[#D4D4D8] p-1.5 pl-4 text-xs font-extrabold text-[#0B0B0C] shadow-[1px_1px_0_#0B0B0C] transition-all hover:translate-x-[2px] hover:translate-y-[2px] hover:bg-[#0B0B0C] hover:text-white hover:shadow-[2px_2px_0_#0B0B0C]"
         >
-          <Check size={15} />
           Choose Template
+
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0B0B0C] text-white transition group-hover/btn:bg-white group-hover/btn:text-[#0B0B0C]">
+            <Check size={16} />
+          </span>
         </button>
       </div>
     </article>

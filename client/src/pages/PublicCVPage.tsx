@@ -311,27 +311,25 @@ export default function PublicCVPage() {
       {/* Public page header */}
 
       {/* Public page header */}
-      <header className="border-b border-gray-100 bg-white">
-        <div className="mx-auto flex max-w-[1200px] items-center justify-between px-5 py-4 sm:px-8">
+      {/* Public page header */}
+      <header className="sticky top-0 z-30 flex h-[72px] items-center justify-between gap-3 border-b-2 border-[#0B0B0C] bg-[#F9F9F9] px-3 font-['Manrope',sans-serif] sm:h-[82px] sm:px-8">
+        <style>{`@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap');`}</style>
 
-          {/* EXEDU Logo */}
-          <div className="flex items-center">
-            <img
-              src={exeduLogo}
-              alt="EXEDU Logo"
-              className="h-6 w-auto object-contain sm:h-8"
-            />
-          </div>
+        {/* Folder tab */}
+        <div className="relative ml-4 self-end rounded-t-2xl bg-[#0B0B0C] px-4 py-3 text-white sm:px-6 sm:py-3.5">
+          <span className="absolute -left-4 bottom-0 h-4 w-4 bg-[radial-gradient(circle_at_0_0,transparent_16px,#0B0B0C_16.5px)]" />
+          <span className="absolute -right-4 bottom-0 h-4 w-4 bg-[radial-gradient(circle_at_100%_0,transparent_16px,#0B0B0C_16.5px)]" />
+          <p className="text-sm font-extrabold leading-tight sm:text-lg">Public CV</p>
+          <p className="hidden text-[11px] text-white/65 sm:block">Shared with EXEDU</p>
+        </div>
 
-          {/* Public status */}
-          <div className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-emerald-500" />
-
-            <span className="text-sm font-medium tracking-wide text-gray-500">
-              Public CV
-            </span>
-          </div>
-
+        {/* Logo and status */}
+        <div className="flex items-center gap-3 sm:gap-5">
+          <img src={exeduLogo} alt="EXEDU" className="h-7 w-auto object-contain sm:h-10" />
+          <span className="hidden items-center gap-2 rounded-xl border-2 border-[#0B0B0C] bg-white px-3 py-2 text-xs font-bold shadow-[3px_3px_0_#0B0B0C] sm:flex">
+            <span className="h-2 w-2 animate-pulse rounded-full bg-[#0B0B0C] " />
+            Live
+          </span>
         </div>
       </header>
 

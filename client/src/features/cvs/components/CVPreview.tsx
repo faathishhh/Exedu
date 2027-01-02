@@ -403,7 +403,7 @@ export default function CVPreview({
             ref={paperRef}
             id="exedu-cv-paper"
             data-cv-paper
-            className="absolute left-0 top-0 w-[794px] shrink-0 overflow-visible bg-white shadow-lg"
+            className="absolute left-0 top-0 flex w-[794px] shrink-0 flex-col overflow-visible bg-white shadow-lg"
             style={{
               fontFamily: font,
               width: "794px",
@@ -435,7 +435,12 @@ export default function CVPreview({
                     src={profilePhoto}
                     alt={fullName}
                     className="h-20 w-20 shrink-0 rounded-full border-2 border-gray-200 object-cover"
-                    onError={() => console.error("CV profile photo failed to load:", profilePhoto)}
+                    onError={() =>
+                      console.error(
+                        "CV profile photo failed to load:",
+                        profilePhoto
+                      )
+                    }
                   />
                 )}
 
@@ -477,14 +482,14 @@ export default function CVPreview({
             <div
               className={
                 sidebarEnabled
-                  ? "grid grid-cols-[minmax(0,34fr)_minmax(0,66fr)]"
+                  ? "grid flex-1 grid-cols-[minmax(0,34fr)_minmax(0,66fr)] items-stretch"
                   : "block"
               }
             >
               {/* Sidebar */}
               {sidebarEnabled && (
                 <aside
-                  className="min-h-full p-5 sm:p-7"
+                  className="h-full p-5 sm:p-7"
                   style={{
                     backgroundColor: primary,
                     color: "#FFFFFF",

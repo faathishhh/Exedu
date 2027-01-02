@@ -16,7 +16,6 @@ import {
     Settings,
     Lightbulb,
     CircleHelp,
-    Sparkles,
 } from "lucide-react";
 
 const guideSections = [
